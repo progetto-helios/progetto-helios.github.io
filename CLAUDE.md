@@ -38,7 +38,7 @@ L'utente scrive solo il nome; tutto il resto lo prepara Claude, nell'oggetto `DA
 - **Pannello laterale**: per autori, idee, ponti e influenze, con i pulsanti «Vai a»; nel pannello di un autore le idee dell'elenco sono cliccabili.
 - **Ricerca globale** (tasto `/` oppure `Ctrl+K`): ignora gli accenti e cerca in autori, idee, concetti, opere, influenze, ponti e legami.
 - **Legenda** riducibile, pulsanti Pausa e Centra.
-- **Smartphone** (larghezza fino a 700 px): il pannello sale dal basso e si espande toccando la maniglia; la ricerca occupa tutta la larghezza; si trascina con un dito e si fa lo zoom pizzicando con due. I legami di un'idea si accendono toccandola.
+- **Smartphone** (larghezza fino a 700 px): il pannello sale dal basso, si espande toccando la maniglia e si trascina con il dito (giù per chiuderlo, su per espanderlo); la ricerca occupa tutta la larghezza; si trascina con un dito e si fa lo zoom pizzicando con due. I legami di un'idea si accendono toccandola.
 
 ## Stile dei contenuti
 
