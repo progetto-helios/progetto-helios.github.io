@@ -44,3 +44,8 @@ L'utente scrive solo il nome; tutto il resto lo prepara Claude, nell'oggetto `DA
 
 - Italiano, tono neutro e accademico.
 - Nessuna citazione letterale lunga: solo parafrasi.
+
+## Pubblicazione
+
+- Il sito è su GitHub Pages: https://progetto-helios.github.io/ (account `progetto-helios`). Dopo ogni modifica: commit e `git push`.
+- A ogni pubblicazione aumentare di uno la riga `versione N · data` in fondo alla legenda: serve a chi legge per capire se il browser mostra la pagina aggiornata, perché GitHub Pages la tiene in cache fino a 10 minuti.
