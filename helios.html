@@ -108,6 +108,7 @@
   .legend .t{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:4px}
   .legend svg{width:28px;height:10px;cursor:default;display:inline-block;vertical-align:middle;margin-right:6px}
   .legend.hide{display:none}
+  .legend .ver{margin-top:6px;font-size:10.5px;color:var(--muted);font-style:italic}
   aside .tag{display:inline-block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:1px 7px;
     border:1px solid currentColor;border-radius:10px;margin-right:7px;vertical-align:middle}
   aside .dim{color:var(--muted);margin-right:5px}
@@ -217,6 +218,7 @@
   <div><svg><line x1="1" y1="5" x2="34" y2="5" stroke="#7fc8ff" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></svg>affinità</div>
   <div><svg><line x1="0" y1="5" x2="34" y2="5" stroke="#ff7a7a" stroke-width="2" stroke-dasharray="9 6"/></svg>contrasto</div>
   <div><svg><circle cx="17" cy="5" r="4" fill="none" stroke="rgba(236,230,214,.6)" stroke-dasharray="2 2"/></svg>idea in dialogo con altri</div>
+  <div class="ver">versione 4 · 12/12/2026</div>
 </div>
 
 <aside id="panel">
@@ -3055,7 +3057,7 @@ const TYPE_COLOR = { Autore: "#f3c96b", Idea: "#e8e0c8", Ponte: "#f3c96b", Conce
 const goIdea = b => {
   showIdea(b.idea, b.p, b.g, b.orbitEl);
   const q = pos(b);
-  flyTo(q.x + 70, q.y, isMobile() ? 190 : 260);
+  flyTo(q.x + 80, q.y, isMobile() ? 130 : 260);
 };
 const searchIndex = [];
 const addItem = (tipo, label, sub, testo, go) => searchIndex.push({ tipo, label, sub, go, nl: norm(label), nt: norm(sub + " " + (testo || "")) });
