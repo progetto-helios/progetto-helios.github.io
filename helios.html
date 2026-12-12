@@ -2925,7 +2925,7 @@ function drawRels() {
 let hovering = 0, paused = false, timeScale = 1, last = performance.now(), clock = 0;
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  const target = paused ? 0 : (hovering > 0 ? .06 : 1);
+  const target = paused ? 0 : (hovering > 0 || selBody ? .06 : 1);   // rallenta anche con un'idea aperta
   timeScale += (target - timeScale) * Math.min(1, dt * 5);
   clock += dt;
   for (const b of bodies) {
@@ -3042,7 +3042,7 @@ function showInfluence(inf, p, g) {
 panelBody.addEventListener("click", e => {
   const d = (e.target.closest("[data-go],[data-idea]") || {}).dataset || {};
   if (d.go) { const t = byId(d.go); flyTo(t.x, t.y, t._R); showThinker(t); }
-  if (d.idea) { const b = ideaIdx[d.idea]; flyTo(b.p.x, b.p.y, b.p._R); showIdea(b.idea, b.p, b.g, b.orbitEl); }
+  if (d.idea) goIdea(ideaIdx[d.idea]);
 });
 document.getElementById("close").onclick = closePanel;
 addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
@@ -3051,7 +3051,12 @@ addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
 const norm = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const TYPE_ORDER = ["Autore", "Idea", "Ponte", "Concetto", "Opera", "Influenza", "Legame"];
 const TYPE_COLOR = { Autore: "#f3c96b", Idea: "#e8e0c8", Ponte: "#f3c96b", Concetto: "#bdb7a7", Opera: "#a8c8e8", Influenza: "#b8c4ff", Legame: "#7fc8ff" };
-const goIdea = b => { flyTo(b.p.x, b.p.y, b.p._R); showIdea(b.idea, b.p, b.g, b.orbitEl); };
+// apre l'idea e inquadra da vicino il pianeta, con lune ed etichetta
+const goIdea = b => {
+  showIdea(b.idea, b.p, b.g, b.orbitEl);
+  const q = pos(b);
+  flyTo(q.x + 70, q.y, isMobile() ? 190 : 260);
+};
 const searchIndex = [];
 const addItem = (tipo, label, sub, testo, go) => searchIndex.push({ tipo, label, sub, go, nl: norm(label), nt: norm(sub + " " + (testo || "")) });
 
