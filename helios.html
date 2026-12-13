@@ -218,7 +218,7 @@
   <div><svg><line x1="1" y1="5" x2="34" y2="5" stroke="#7fc8ff" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></svg>affinità</div>
   <div><svg><line x1="0" y1="5" x2="34" y2="5" stroke="#ff7a7a" stroke-width="2" stroke-dasharray="9 6"/></svg>contrasto</div>
   <div><svg><circle cx="17" cy="5" r="4" fill="none" stroke="rgba(236,230,214,.6)" stroke-dasharray="2 2"/></svg>idea in dialogo con altri</div>
-  <div class="ver">versione 6 · 13/12/2026</div>
+  <div class="ver">versione 7 · 13/12/2026</div>
 </div>
 
 <aside id="panel">
@@ -2639,6 +2639,115 @@ const DATA = {
         { nome: "Gustave Le Bon", desc: "La psicologia delle folle." },
         { nome: "Karl Marx", desc: "La formazione socialista giovanile." }
       ]
+    },
+    {
+      id: "pound",
+      nome: "Ezra Pound",
+      anni: "1885 – 1972",
+      colore: "#f0c0ff", coloreBordo: "#5a1a6a",
+      bio: "Poeta statunitense nato in Idaho. A Londra dal 1908 è al centro dell'avanguardia: fonda l'imagismo, partecipa al vorticismo e sostiene Eliot, Joyce e Hemingway; rivede in profondità «La terra desolata» di Eliot. Dopo Parigi si stabilisce a Rapallo nel 1924 e lavora per cinquant'anni ai «Cantos». Negli anni Trenta l'economia diventa la sua ossessione e lo porta ad aderire al fascismo.",
+      nota: "Dal 1941 al 1943 parlò a Radio Roma contro la guerra di Roosevelt, con forti accenti antisemiti, e dopo il 1943 sostenne la Repubblica Sociale. Arrestato nel 1945 e chiuso per settimane in una gabbia nel campo militare di Pisa, fu accusato di tradimento negli Stati Uniti, dichiarato incapace di affrontare il processo e internato nell'ospedale psichiatrico di St. Elizabeths fino al 1958. Il premio Bollingen ai «Canti pisani» (1949) suscitò un'aspra polemica. In vecchiaia definì il proprio antisemitismo un pregiudizio meschino. La figlia Mary de Rachewiltz ha contestato l'uso del suo nome da parte del movimento CasaPound.",
+      opere: [
+        ["Lo spirito romanzo", 1910], ["Cathay", 1915], ["Hugh Selwyn Mauberley", 1920],
+        ["ABC del leggere", 1934], ["Make It New", 1934], ["Jefferson e/o Mussolini", 1935],
+        ["Guida alla cultura", 1938], ["Carta da visita", 1942], ["Canti pisani", 1948],
+        ["I Cantos (edizione completa)", 1970]
+      ],
+      idee: [
+        {
+          nome: "Imagismo e Vorticismo", colore: "#a0e0ff", size: 13,
+          desc: "Nel 1912–13 Pound formula le regole dell'imagismo: trattare direttamente la cosa, non usare parole superflue, seguire il ritmo della frase musicale e non del metronomo. Con Wyndham Lewis passa poi al vorticismo, che vuole l'immagine come un vortice di energia.",
+          opere: [["Ripostes", 1912], ["Blast (con Wyndham Lewis)", 1914]],
+          lune: [
+            { nome: "L'immagine", desc: "Un complesso intellettuale ed emotivo colto in un istante." },
+            { nome: "Make It New", desc: "Rinnovare: la formula, presa da un'antica iscrizione cinese, che riassume l'avanguardia di Pound." },
+            { nome: "Eliot e Joyce", desc: "Pound come scopritore e promotore dei grandi modernisti." }
+          ]
+        },
+        {
+          nome: "Traduzione creativa", colore: "#c8f0a0", size: 12,
+          desc: "Per Pound tradurre significa far rivivere un testo nella lingua presente, anche a costo di libertà filologiche. Ricrea la poesia cinese, i trovatori provenzali, Cavalcanti e l'antico inglese del «Navigante».",
+          opere: [["Cathay", 1915], ["Omaggio a Sesto Properzio", 1919]],
+          lune: [
+            { nome: "Cathay", desc: "Poesie cinesi ricreate dagli appunti di Ernest Fenollosa." },
+            { nome: "Cavalcanti", desc: "Il «Donna me prega» tradotto e studiato per decenni." }
+          ]
+        },
+        {
+          nome: "I Cantos", colore: "#f0d080", size: 17,
+          desc: "Poema senza fine, scritto dal 1915 alla morte, che accosta Omero, il Rinascimento italiano, la Cina confuciana, la storia americana e la cronaca. Pound lo concepisce come un viaggio dall'inferno della storia verso un paradiso, che alla fine ammette di non essere riuscito a scrivere.",
+          opere: [["Primi XVI Cantos", 1925], ["Canti pisani", 1948], ["Drafts and Fragments", 1969]],
+          lune: [
+            { nome: "Metodo ideogrammatico", desc: "Frammenti accostati senza spiegazione, come i segni di un ideogramma." },
+            { nome: "Malatesta", desc: "Sigismondo Malatesta e il Tempio di Rimini come modello di signore costruttore." },
+            { nome: "Epopea", desc: "Un poema che contiene la storia." }
+          ]
+        },
+        {
+          nome: "Luce neoplatonica", colore: "#fff0b0", size: 11,
+          desc: "Nei «Cantos» il divino si manifesta come luce: Pound la ritrova in Cavalcanti, in Scoto Eriugena, in Grossatesta e nei misteri eleusini. È la parte contemplativa e paradisiaca del poema.",
+          opere: [["Rock-Drill", 1955], ["Thrones", 1959]],
+          lune: [
+            { nome: "Eleusi", desc: "I misteri antichi come tradizione segreta di luce e fertilità." },
+            { nome: "Eriugena", desc: "«Ogni cosa è luce»: il filosofo carolingio tra le fonti del paradiso." }
+          ]
+        },
+        {
+          nome: "Usura", colore: "#a05040", size: 15,
+          desc: "Nel celebre Canto XLV l'usura, il prestito a interesse slegato dal lavoro, è il male che corrompe l'arte, l'artigianato e la natura. Pound distingue tra la produzione reale e la finanza parassitaria, e scivola presto nell'identificazione antisemita tra finanza ed ebrei.",
+          opere: [["Canto XLV", 1936], ["Oro e lavoro", 1944]],
+          lune: [
+            { nome: "Contro natura", desc: "Il denaro che genera denaro, condannato già da Aristotele e da Dante." },
+            { nome: "Arte e mercato", desc: "Dove domina l'usura nessuna opera è fatta per durare." }
+          ]
+        },
+        {
+          nome: "Credito sociale", colore: "#80b090", size: 12,
+          desc: "Dal 1918 Pound adotta il credito sociale del maggiore C. H. Douglas e poi la moneta deperibile di Silvio Gesell: lo Stato, non le banche, dovrebbe emettere moneta in base alla ricchezza reale. È la chiave economica con cui legge tutta la storia.",
+          opere: [["ABC dell'economia", 1933], ["Carta da visita", 1942]],
+          lune: [
+            { nome: "Douglas", desc: "Il potere d'acquisto sempre inferiore ai prezzi." },
+            { nome: "Gesell", desc: "La moneta che perde valore se non circola." }
+          ]
+        },
+        {
+          nome: "Ordine confuciano", colore: "#e07060", size: 13,
+          desc: "In Confucio Pound trova un'etica dell'ordine: chi governa deve prima mettere in ordine sé stesso, chiamare le cose con il loro nome e procedere dal centro verso la periferia. Traduce più volte i classici confuciani.",
+          opere: [["Ta Hio", 1928], ["The Unwobbling Pivot", 1947]],
+          lune: [
+            { nome: "Rettificare i nomi", desc: "Un linguaggio preciso come fondamento del buon governo." },
+            { nome: "Il centro immutabile", desc: "La stabilità interiore come principio politico." }
+          ]
+        },
+        {
+          nome: "Jefferson e Mussolini", colore: "#9a9a9a", size: 13,
+          desc: "Nel 1933 Pound incontra Mussolini a Palazzo Venezia e due anni dopo pubblica un libro in cui lo paragona a Jefferson: un capo pragmatico che costruisce e governa per il bene comune. Vede nel fascismo il possibile rimedio all'usura.",
+          opere: [["Jefferson e/o Mussolini", 1935], ["Guida alla cultura", 1938]],
+          lune: [
+            { nome: "Palazzo Venezia", desc: "L'udienza del 30 gennaio 1933." },
+            { nome: "Radio Roma", desc: "I discorsi radiofonici del 1941–43." }
+          ]
+        },
+        {
+          nome: "Pisa e St. Elizabeths", colore: "#5a6a7a", size: 12,
+          desc: "Nella gabbia del campo di Pisa, nel 1945, Pound scrive i «Canti pisani», tra memoria, rovina e pietà. Segue un internamento psichiatrico di dodici anni a Washington; tornato in Italia nel 1958, passa gli ultimi anni in un quasi totale silenzio.",
+          opere: [["Canti pisani", 1948]],
+          lune: [
+            { nome: "La gabbia", desc: "Settimane all'aperto in una cella di rete metallica." },
+            { nome: "Il silenzio", desc: "Gli ultimi anni a Venezia e Sant'Ambrogio, con pochissime parole." }
+          ]
+        }
+      ],
+      influenze: [
+        { id: "mussolini", nome: "Benito Mussolini", desc: "Il fascismo come governo capace di sconfiggere l'usura." },
+        { nome: "Dante", desc: "Il modello del poema come viaggio dall'inferno al paradiso." },
+        { nome: "Guido Cavalcanti", desc: "La poesia d'amore e di luce, tradotta per tutta la vita." },
+        { nome: "Trovatori provenzali", desc: "La poesia cantata da cui inizia la sua ricerca." },
+        { nome: "Confucio", desc: "L'etica dell'ordine e della precisione dei nomi." },
+        { nome: "C. H. Douglas", desc: "Il credito sociale e la critica della moneta bancaria." },
+        { nome: "Thomas Jefferson", desc: "Il modello di statista costruttore." },
+        { nome: "Ernest Fenollosa", desc: "Gli appunti sulla poesia cinese e sul carattere ideografico." }
+      ]
     }
   ],
 
@@ -3070,6 +3179,14 @@ const DATA = {
         ["Religione", "Rex nasce dall'Azione cattolica; il fascismo italiano è più laico."],
         ["Germania", "Degrelle sceglie l'integrazione nel Reich, non il modello italiano."]
       ]
+    },
+    {
+      da: "mussolini", a: "pound", titolo: "Jefferson e/o Mussolini",
+      desc: "Pound incontra Mussolini nel 1933 e gli dedica un libro di elogio due anni dopo. Durante la guerra parla a Radio Roma, aderisce alla Repubblica Sociale e scrive opuscoli economici per il regime.",
+      divergenze: [
+        ["Economia", "Pound chiede una riforma monetaria che il regime non attua mai; le sue lettere sull'argomento restano senza risposta."],
+        ["Poeta e politico", "Mussolini considera Pound una curiosità; Pound vede in lui l'attuatore delle proprie idee."]
+      ]
     }
   ],
 
@@ -3457,7 +3574,23 @@ const DATA = {
     { da: "mussolini/Movimento e squadrismo", a: "junger/Esperienza della guerra", tipo: "affine",
       nota: "Il reducismo: i Fasci reclutano tra gli ex combattenti e gli arditi, il nazionalismo di Jünger nasce dalla trincea." },
     { da: "mussolini/Leggi razziali e guerra", a: "evola/Razza dello spirito", tipo: "affine",
-      nota: "Nel 1941 Mussolini approva la «Sintesi di dottrina della razza» di Evola, nel clima delle leggi razziali." }
+      nota: "Nel 1941 Mussolini approva la «Sintesi di dottrina della razza» di Evola, nel clima delle leggi razziali." },
+    { da: "mussolini/Stato totalitario", a: "pound/Jefferson e Mussolini", tipo: "eredita",
+      nota: "Pound legge lo Stato fascista come la volontà di un capo che costruisce, sul modello di Jefferson." },
+    { da: "mussolini/Corporativismo", a: "pound/Credito sociale", tipo: "affine",
+      nota: "Pound spera che lo Stato corporativo adotti la riforma della moneta; il regime non lo fa." },
+    { da: "pound/Usura", a: "spengler/Cesarismo", tipo: "affine",
+      nota: "Il dominio del denaro come segno della decadenza; per Spengler lo spezza il cesarismo, per Pound una riforma monetaria." },
+    { da: "pound/Ordine confuciano", a: "platone/Città giusta", tipo: "affine",
+      nota: "L'ordine dello Stato nasce dall'ordine interiore di chi governa." },
+    { da: "platone/Teoria delle idee", a: "pound/Luce neoplatonica", tipo: "eredita",
+      nota: "La luce come manifestazione del divino arriva a Pound attraverso la tradizione neoplatonica." },
+    { da: "pound/Imagismo e Vorticismo", a: "evola/Arte astratta e Dada", tipo: "affine",
+      nota: "Le avanguardie degli anni Dieci: il vortice londinese e il dadaismo romano di Evola." },
+    { da: "pound/Traduzione creativa", a: "heidegger/Linguaggio e poesia", tipo: "affine",
+      nota: "Tradurre gli antichi come atto di pensiero e di poesia, non come semplice resa letterale." },
+    { da: "pound/Pisa e St. Elizabeths", a: "brasillach/Processo e fucilazione", tipo: "affine",
+      nota: "Due scrittori processati dopo il 1945 per la loro propaganda: Brasillach fucilato, Pound internato." }
   ]
 };
 const TIPI = {
