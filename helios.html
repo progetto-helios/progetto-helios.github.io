@@ -218,7 +218,7 @@
   <div><svg><line x1="1" y1="5" x2="34" y2="5" stroke="#7fc8ff" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></svg>affinità</div>
   <div><svg><line x1="0" y1="5" x2="34" y2="5" stroke="#ff7a7a" stroke-width="2" stroke-dasharray="9 6"/></svg>contrasto</div>
   <div><svg><circle cx="17" cy="5" r="4" fill="none" stroke="rgba(236,230,214,.6)" stroke-dasharray="2 2"/></svg>idea in dialogo con altri</div>
-  <div class="ver">versione 7 · 13/12/2026</div>
+  <div class="ver">versione 8 · 13/12/2026</div>
 </div>
 
 <aside id="panel">
@@ -3922,7 +3922,7 @@ function closePanel() { panel.classList.remove("open", "full"); document.body.cl
 
 function showThinker(p) {
   select(null);
-  open(`<div class="kind">Pensatore · ${esc(p.anni)}</div>
+  open(`<div class="kind">${esc(p.anni)}</div>
     <h2><span class="swatch" style="background:${p.colore}"></span>${esc(p.nome)}</h2>
     <p>${esc(p.bio)}</p>
     <h3>Costellazione delle idee</h3>
@@ -4105,13 +4105,15 @@ function frameFor(cx, cy, hw, hh) {         // rettangolo che contiene il box da
   const w = Math.max(2 * hw, 2 * hh * ar), h = w / ar;
   return { x: cx - w / 2, y: cy - h / 2, w, h };
 }
-function resetView() {                         // inquadra tutti i sistemi
+function fullFrame() {                         // rettangolo che contiene tutti i sistemi
   const ps = DATA.pensatori;
   const x0 = Math.min(...ps.map(p => p.x - p._R)), x1 = Math.max(...ps.map(p => p.x + p._R));
   const y0 = Math.min(...ps.map(p => p.y - p._R)), y1 = Math.max(...ps.map(p => p.y + p._R));
-  vb = frameFor((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2);
-  applyVB();
+  return frameFor((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2);
 }
+// zoom indietro: si può sempre arrivare a vedere tutta la mappa, con un po' di margine
+const maxW = () => Math.max(6000, fullFrame().w * 1.6);
+function resetView() { vb = fullFrame(); applyVB(); }
 function flyTo(cx, cy, R) {
   let to;
   if (isMobile()) {
@@ -4142,7 +4144,7 @@ function toWorld(cx, cy) {
 svg.addEventListener("wheel", e => {
   e.preventDefault();
   const k = Math.exp(e.deltaY * .0012);
-  const nw = Math.min(6000, Math.max(250, vb.w * k)), f = nw / vb.w;
+  const nw = Math.min(maxW(), Math.max(250, vb.w * k)), f = nw / vb.w;
   const p = toWorld(e.clientX, e.clientY);
   vb.x = p.x - (p.x - vb.x) * f; vb.y = p.y - (p.y - vb.y) * f;
   vb.w *= f; vb.h *= f; applyVB();
@@ -4164,7 +4166,7 @@ addEventListener("pointermove", e => {
   if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (pinch && pts.size >= 2) {
     const m = mid(), r = svg.getBoundingClientRect();
-    const w = Math.min(6000, Math.max(250, pinch.w0 * pinch.d0 / m.d)), h = w * pinch.h0 / pinch.w0;
+    const w = Math.min(maxW(), Math.max(250, pinch.w0 * pinch.d0 / m.d)), h = w * pinch.h0 / pinch.w0;
     vb = { x: pinch.P.x - (m.x - r.left) / r.width * w, y: pinch.P.y - (m.y - r.top) / r.height * h, w, h };
     applyVB(); return;
   }
