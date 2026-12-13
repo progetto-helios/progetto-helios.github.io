@@ -218,7 +218,7 @@
   <div><svg><line x1="1" y1="5" x2="34" y2="5" stroke="#7fc8ff" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></svg>affinità</div>
   <div><svg><line x1="0" y1="5" x2="34" y2="5" stroke="#ff7a7a" stroke-width="2" stroke-dasharray="9 6"/></svg>contrasto</div>
   <div><svg><circle cx="17" cy="5" r="4" fill="none" stroke="rgba(236,230,214,.6)" stroke-dasharray="2 2"/></svg>idea in dialogo con altri</div>
-  <div class="ver">versione 5 · 13/12/2026</div>
+  <div class="ver">versione 6 · 13/12/2026</div>
 </div>
 
 <aside id="panel">
@@ -573,9 +573,9 @@ const DATA = {
         }
       ],
       influenze: [
-        { nome: "Eraclito", desc: "Il divenire, il conflitto, il gioco del fanciullo cosmico." },
+        { id: "eraclito", nome: "Eraclito", desc: "Il divenire, il conflitto, il gioco del fanciullo cosmico." },
         { nome: "Arthur Schopenhauer", desc: "Il «primo educatore»: la volontà come essenza del mondo, poi rovesciata." },
-        { nome: "Richard Wagner", desc: "Amico e modello giovanile, poi bersaglio polemico." },
+        { id: "wagner", nome: "Richard Wagner", desc: "Amico e modello giovanile, poi bersaglio polemico." },
         { nome: "Jacob Burckhardt", desc: "Collega a Basilea, storico della civiltà greca e del Rinascimento." },
         { nome: "Ralph Waldo Emerson", desc: "L'autonomia dell'individuo, letto con passione fin da giovane." },
         { nome: "Lou Salomé", desc: "Interlocutrice decisiva negli anni dello Zarathustra." }
@@ -784,7 +784,7 @@ const DATA = {
       influenze: [
         { nome: "J. W. Goethe", desc: "Da Goethe dichiara di aver preso il metodo: la morfologia, lo sguardo sulle forme viventi." },
         { id: "nietzsche", nome: "Friedrich Nietzsche", desc: "Da Nietzsche dichiara di aver preso le domande." },
-        { nome: "Eraclito", desc: "Oggetto della sua tesi di dottorato (1904)." },
+        { id: "eraclito", nome: "Eraclito", desc: "Oggetto della sua tesi di dottorato (1904)." },
         { nome: "Leo Frobenius", desc: "L'etnologo delle «aree culturali» e dell'anima delle culture." }
       ]
     }
@@ -992,7 +992,7 @@ const DATA = {
       influenze: [
         { nome: "Socrate", desc: "Il maestro, protagonista dei dialoghi; la sua condanna segna la vita di Platone." },
         { nome: "Parmenide", desc: "L'essere immutabile, che Platone rielabora nelle idee." },
-        { nome: "Eraclito", desc: "Il flusso del sensibile, da cui le idee devono sottrarsi." },
+        { id: "eraclito", nome: "Eraclito", desc: "Il flusso del sensibile, da cui le idee devono sottrarsi." },
         { nome: "Pitagorici", desc: "Matematica, immortalità dell'anima, vita comunitaria." },
         { nome: "Orfismo", desc: "L'anima prigioniera del corpo e la sua purificazione." }
       ]
@@ -1415,7 +1415,7 @@ const DATA = {
         { nome: "A. C. Cuza", desc: "Professore a Iași, fondatore del nazionalismo antisemita rumeno moderno." },
         { nome: "Chiesa ortodossa rumena", desc: "Il linguaggio religioso e rituale del movimento." },
         { nome: "Nae Ionescu", desc: "Filosofo che dal 1933 sostiene la Legione e ne influenza gli intellettuali." },
-        { nome: "Benito Mussolini", desc: "Il fascismo italiano come esempio di movimento giunto al potere." }
+        { id: "mussolini", nome: "Benito Mussolini", desc: "Il fascismo italiano come esempio di movimento giunto al potere." }
       ]
     },
     {
@@ -1506,9 +1506,9 @@ const DATA = {
         }
       ],
       influenze: [
-        { nome: "Charles Maurras", desc: "L'Action française letta in gioventù." },
+        { id: "maurras", nome: "Charles Maurras", desc: "L'Action française letta in gioventù." },
         { nome: "Mons. Louis Picard", desc: "Cappellano dell'Azione cattolica, dirige i suoi primi passi." },
-        { nome: "Benito Mussolini", desc: "Il fascismo come modello di movimento giovane al potere." },
+        { id: "mussolini", nome: "Benito Mussolini", desc: "Il fascismo come modello di movimento giovane al potere." },
         { nome: "Adolf Hitler", desc: "Il riferimento politico dal 1940 e nella memoria del dopoguerra." }
       ]
     },
@@ -1596,8 +1596,8 @@ const DATA = {
         }
       ],
       influenze: [
-        { nome: "Robert Brasillach", desc: "Cognato, coautore e amico: la sua morte segna la svolta politica." },
-        { nome: "Charles Maurras", desc: "L'Action française degli anni della formazione." },
+        { id: "brasillach", nome: "Robert Brasillach", desc: "Cognato, coautore e amico: la sua morte segna la svolta politica." },
+        { id: "maurras", nome: "Charles Maurras", desc: "L'Action française degli anni della formazione." },
         { nome: "Honoré de Balzac", desc: "L'autore a cui dedica la vita di studioso." },
         { nome: "Paul Rassinier", desc: "Ex deportato, poi negazionista, pubblicato e sostenuto da Bardèche." },
         { id: "primoderivera", nome: "José Antonio Primo de Rivera", desc: "Il fondatore della Falange, modello di fascismo «spirituale»." }
@@ -1693,7 +1693,7 @@ const DATA = {
       influenze: [
         { id: "nietzsche", nome: "Friedrich Nietzsche", desc: "Il superuomo, l'eterno ritorno e la critica dell'egualitarismo cristiano." },
         { id: "heidegger", nome: "Martin Heidegger", desc: "La storicità e il tempo come base della concezione sferica." },
-        { nome: "Richard Wagner", desc: "Il dramma musicale come origine del nuovo mito." },
+        { id: "wagner", nome: "Richard Wagner", desc: "Il dramma musicale come origine del nuovo mito." },
         { nome: "Armin Mohler", desc: "Lo studio della Rivoluzione conservatrice tedesca." },
         { id: "spengler", nome: "Oswald Spengler", desc: "Un interlocutore critico: Locchi ne respinge il determinismo." }
       ]
@@ -2170,7 +2170,474 @@ const DATA = {
         { nome: "Miguel de Unamuno", desc: "Il sentimento tragico e la meditazione sulla Spagna." },
         { nome: "Miguel Primo de Rivera", desc: "Il padre, dittatore dal 1923 al 1930: una memoria da difendere e da superare." },
         { nome: "Ramiro Ledesma Ramos", desc: "Fondatore delle JONS e del nazionalsindacalismo." },
-        { nome: "Benito Mussolini", desc: "Incontrato a Roma nel 1933: il fascismo come esempio, non come modello da copiare." }
+        { id: "mussolini", nome: "Benito Mussolini", desc: "Incontrato a Roma nel 1933: il fascismo come esempio, non come modello da copiare." }
+      ]
+    },
+    {
+      id: "eraclito",
+      nome: "Eraclito",
+      anni: "~535 – ~475 a.C.",
+      colore: "#ff9040", coloreBordo: "#7a1800",
+      bio: "Filosofo di Efeso, di famiglia aristocratica. Della sua opera, ricordata come «Sulla natura», restano circa centotrenta frammenti, brevi e volutamente enigmatici, che già gli antichi definivano oscuri. Al centro c'è un logos comune che governa il continuo mutare delle cose attraverso la tensione dei contrari.",
+      nota: "Conosciamo Eraclito solo attraverso citazioni di autori successivi, spesso lontani di secoli e con intenti propri: l'ordine dei frammenti e il senso di molti restano discussi. Formule celebri come «tutto scorre» non sono sue alla lettera ma riassunti posteriori. La sua immagine della guerra come principio è stata usata in contesti politici del Novecento, anche lontani dal significato originario.",
+      opere: [["Sulla natura (frammenti)", "~500 a.C."]],
+      idee: [
+        {
+          nome: "Logos", colore: "#ffd080", size: 16,
+          desc: "Una ragione, una misura comune che regge tutte le cose e che vale per tutti, anche se i più vivono come se ognuno avesse un pensiero privato. Ascoltare il logos significa riconoscere che tutto è uno.",
+          opere: [["Sulla natura (frammenti)", "~500 a.C."]],
+          lune: [
+            { nome: "Il comune", desc: "Il logos è di tutti, come la legge per la città." },
+            { nome: "Tutto è uno", desc: "La molteplicità come espressione di un'unica legge." },
+            { nome: "Dormienti e desti", desc: "Chi non lo ascolta vive come in sogno." }
+          ]
+        },
+        {
+          nome: "Divenire", colore: "#80c8e8", size: 15,
+          desc: "Non si può entrare due volte nello stesso fiume: le acque scorrono e anche chi vi entra cambia. La realtà è processo; la stabilità che vediamo è l'equilibrio di un movimento continuo.",
+          opere: [["Sulla natura (frammenti)", "~500 a.C."]],
+          lune: [
+            { nome: "Il fiume", desc: "L'immagine più nota del mutamento." },
+            { nome: "Tutto scorre", desc: "La formula è un riassunto tardo, attestato da Platone in poi." }
+          ]
+        },
+        {
+          nome: "Polemos", colore: "#e05030", size: 14,
+          desc: "La guerra, cioè il conflitto, è padre e re di tutte le cose: separa e distingue, fa degli uni dèi e degli altri uomini, degli uni liberi e degli altri schiavi. La giustizia stessa è contesa, e senza opposizione il mondo si fermerebbe.",
+          opere: [["Sulla natura (frammenti)", "~500 a.C."]],
+          lune: [
+            { nome: "Padre di tutte le cose", desc: "Il conflitto come principio generativo." },
+            { nome: "Giustizia è contesa", desc: "Contro Omero, che voleva eliminare la discordia." }
+          ]
+        },
+        {
+          nome: "Unità dei contrari", colore: "#c9a2ff", size: 14,
+          desc: "Giorno e notte, salita e discesa, vita e morte sono la stessa cosa vista da lati diversi. Come nell'arco e nella lira, l'armonia nasce da tensioni opposte che si tengono a vicenda.",
+          opere: [["Sulla natura (frammenti)", "~500 a.C."]],
+          lune: [
+            { nome: "Arco e lira", desc: "L'armonia come tensione che ritorna su se stessa." },
+            { nome: "La via in su e in giù", desc: "Un'unica strada percorsa in due sensi." }
+          ]
+        },
+        {
+          nome: "Fuoco", colore: "#ff7030", size: 13,
+          desc: "Il cosmo non l'ha fatto nessun dio né alcun uomo: è un fuoco sempre vivo, che si accende e si spegne secondo misura. Il fuoco è insieme materia e immagine del cambiamento regolato.",
+          opere: [["Sulla natura (frammenti)", "~500 a.C."]],
+          lune: [
+            { nome: "Misura", desc: "Il mutamento segue proporzioni costanti." },
+            { nome: "Scambio", desc: "Tutte le cose si scambiano con il fuoco, come le merci con l'oro." }
+          ]
+        },
+        {
+          nome: "Armonia nascosta", colore: "#a8e0c0", size: 11,
+          desc: "La natura ama nascondersi, e l'armonia invisibile vale più di quella visibile. La verità non è in superficie: va cercata interpretando segni, come fa l'oracolo di Delfi, che non dice e non nasconde ma indica.",
+          opere: [["Sulla natura (frammenti)", "~500 a.C."]],
+          lune: [
+            { nome: "La natura si nasconde", desc: "L'essenza delle cose non si mostra subito." },
+            { nome: "L'oracolo", desc: "Parlare per segni, come il dio di Delfi." }
+          ]
+        },
+        {
+          nome: "Il fanciullo che gioca", colore: "#f0e090", size: 11,
+          desc: "Il tempo della vita (aion) è un fanciullo che gioca, muovendo le pedine: il suo è un regno. L'immagine del gioco innocente del mondo sarà ripresa da Nietzsche.",
+          opere: [["Sulla natura (frammenti)", "~500 a.C."]],
+          lune: [
+            { nome: "Aion", desc: "Il tempo come gioco senza fine esterno." },
+            { nome: "Innocenza del divenire", desc: "La lettura nietzschiana del frammento." }
+          ]
+        },
+        {
+          nome: "L'oscuro", colore: "#8a8098", size: 10,
+          desc: "Lo stile oracolare e il disprezzo per i molti gli valsero il soprannome di «oscuro». Eraclito critica Omero, Esiodo, Pitagora e i costumi religiosi della sua città, e pensa che uno solo, se è il migliore, valga diecimila.",
+          opere: [["Sulla natura (frammenti)", "~500 a.C."]],
+          lune: [
+            { nome: "Aristocrazia", desc: "I pochi migliori contro la massa." },
+            { nome: "Carattere e destino", desc: "Il modo d'essere di un uomo è il suo demone." }
+          ]
+        }
+      ],
+      influenze: [
+        { nome: "Anassimandro", desc: "La giustizia cosmica tra gli opposti." },
+        { nome: "Omero ed Esiodo", desc: "Maestri dei Greci, criticati per non aver compreso l'unità dei contrari." },
+        { nome: "Pitagora", desc: "Bersaglio polemico: molta erudizione, nessuna intelligenza." },
+        { nome: "Oracolo di Delfi", desc: "Il modello di un parlare per segni." }
+      ]
+    },
+    {
+      id: "wagner",
+      nome: "Richard Wagner",
+      anni: "1813 – 1883",
+      colore: "#90a0ff", coloreBordo: "#1a2070",
+      bio: "Compositore, drammaturgo e teorico tedesco nato a Lipsia. Partecipa ai moti di Dresda del 1849 e vive a lungo in esilio; con l'appoggio di Ludovico II di Baviera fonda a Bayreuth un teatro dedicato alle sue opere. Rivoluziona l'opera con il dramma musicale e scrive saggi sull'arte, la politica e la religione che pesano sulla cultura europea quanto la sua musica.",
+      nota: "Nel saggio «Il giudaismo nella musica» (1850, ripubblicato con il suo nome nel 1869) Wagner espone un antisemitismo esplicito, che la cerchia di Bayreuth sviluppò dopo la sua morte. Il festival di Bayreuth ebbe legami stretti con Hitler e il nazionalsocialismo negli anni Trenta. Quanto l'antisemitismo influisca sulle opere stesse è oggetto di un ampio dibattito; in Israele la sua musica è tuttora raramente eseguita.",
+      opere: [
+        ["L'olandese volante", 1843], ["Tannhäuser", 1845], ["L'arte e la rivoluzione", 1849],
+        ["L'opera d'arte dell'avvenire", 1849], ["Lohengrin", 1850], ["Il giudaismo nella musica", 1850],
+        ["Opera e dramma", 1851], ["Tristano e Isotta", 1865], ["I maestri cantori di Norimberga", 1868],
+        ["L'anello del Nibelungo", 1876], ["Religione e arte", 1880], ["Parsifal", 1882]
+      ],
+      idee: [
+        {
+          nome: "Opera d'arte totale", colore: "#c9a2ff", size: 16,
+          desc: "Musica, poesia, scena, gesto e architettura devono fondersi in un'unica opera, come nella tragedia greca. L'arte totale è anche un evento collettivo, in cui un popolo si riconosce.",
+          opere: [["L'opera d'arte dell'avvenire", 1849], ["Opera e dramma", 1851]],
+          lune: [
+            { nome: "Tragedia greca", desc: "Il modello di un'arte che unisce un popolo." },
+            { nome: "Unione delle arti", desc: "Nessuna arte separata dalle altre." }
+          ]
+        },
+        {
+          nome: "Dramma musicale", colore: "#9fb4ff", size: 14,
+          desc: "Al posto dei numeri chiusi dell'opera tradizionale Wagner costruisce un flusso continuo, la «melodia infinita», attraversato da motivi conduttori che legano personaggi, oggetti e idee. L'orchestra diventa il luogo del pensiero del dramma.",
+          opere: [["Tristano e Isotta", 1865], ["L'anello del Nibelungo", 1876]],
+          lune: [
+            { nome: "Leitmotiv", desc: "Temi musicali che tornano e si trasformano." },
+            { nome: "Melodia infinita", desc: "Il discorso musicale senza interruzioni." },
+            { nome: "Accordo del Tristano", desc: "La soglia della musica moderna." }
+          ]
+        },
+        {
+          nome: "Il mito", colore: "#f0c060", size: 14,
+          desc: "Il mito è per Wagner la verità di un popolo espressa in forma poetica, valida per ogni tempo. Per questo attinge alle saghe germaniche e alle leggende medievali invece che alla storia.",
+          opere: [["Opera e dramma", 1851], ["L'anello del Nibelungo", 1876]],
+          lune: [
+            { nome: "Saghe germaniche", desc: "L'Edda e il Canto dei Nibelunghi." },
+            { nome: "Leggende medievali", desc: "Tristano, Lohengrin, Parsifal e il Graal." }
+          ]
+        },
+        {
+          nome: "Arte e rivoluzione", colore: "#d86858", size: 12,
+          desc: "Nel 1849 Wagner è sulle barricate di Dresda accanto a Bakunin. Negli scritti di quegli anni l'arte moderna è degradata a merce e solo una rivoluzione sociale potrà restituirle la funzione che aveva nella polis greca.",
+          opere: [["L'arte e la rivoluzione", 1849]],
+          lune: [
+            { nome: "Dresda 1849", desc: "La rivolta, la fuga e l'esilio in Svizzera." },
+            { nome: "Arte come merce", desc: "La critica dell'industria dello spettacolo." }
+          ]
+        },
+        {
+          nome: "L'anello del Nibelungo", colore: "#e0b84a", size: 15,
+          desc: "Il ciclo di quattro drammi racconta la maledizione dell'oro e del potere, che corrompe dèi e uomini fino al crepuscolo degli dèi. È stato letto in molti modi: come critica del capitalismo, come mito della fine di un mondo, come epica nazionale.",
+          opere: [["L'anello del Nibelungo", 1876]],
+          lune: [
+            { nome: "L'oro e il potere", desc: "Rinunciare all'amore per dominare il mondo." },
+            { nome: "Crepuscolo degli dèi", desc: "La fine dell'ordine antico." },
+            { nome: "Sigfrido", desc: "L'eroe libero che non conosce la paura." }
+          ]
+        },
+        {
+          nome: "Redenzione e rinuncia", colore: "#e8e0c0", size: 12,
+          desc: "Dopo la lettura di Schopenhauer il tema centrale diventa la rinuncia alla volontà e la redenzione attraverso l'amore o la compassione. «Tristano» e «Parsifal» ne sono le espressioni più alte.",
+          opere: [["Tristano e Isotta", 1865], ["Parsifal", 1882], ["Religione e arte", 1880]],
+          lune: [
+            { nome: "Schopenhauer", desc: "La volontà come dolore da negare." },
+            { nome: "Compassione", desc: "Il «puro folle» che diventa saggio per pietà." }
+          ]
+        },
+        {
+          nome: "Bayreuth", colore: "#a8c0e0", size: 11,
+          desc: "Un teatro costruito apposta per le sue opere (1876), con l'orchestra nascosta e la sala al buio: il pubblico non va a divertirsi ma a partecipare a una celebrazione. Dopo la sua morte Bayreuth diventa il centro di un culto e di una cerchia ideologica.",
+          opere: [["L'anello del Nibelungo", 1876], ["Parsifal", 1882]],
+          lune: [
+            { nome: "Festspielhaus", desc: "Il teatro del festival, finanziato da Ludovico II." },
+            { nome: "Cerchia di Bayreuth", desc: "Cosima Wagner e H. S. Chamberlain dopo il 1883." }
+          ]
+        },
+        {
+          nome: "Antisemitismo", colore: "#6a5a5a", size: 10,
+          desc: "Nel saggio del 1850 Wagner attacca i compositori ebrei come incapaci di vera creazione artistica e lega l'arte al radicamento in un popolo. È il punto più discusso della sua eredità, anche per l'uso che ne fece il nazionalsocialismo.",
+          opere: [["Il giudaismo nella musica", 1850]],
+          lune: [
+            { nome: "Il saggio del 1850", desc: "Pubblicato con uno pseudonimo, poi firmato nel 1869." },
+            { nome: "Ricezione nazista", desc: "Il festival di Bayreuth negli anni Trenta." }
+          ]
+        }
+      ],
+      influenze: [
+        { nome: "Arthur Schopenhauer", desc: "La metafisica della volontà e il primato della musica." },
+        { nome: "Ludwig Feuerbach", desc: "La religione come proiezione dell'uomo, negli anni rivoluzionari." },
+        { nome: "Ludwig van Beethoven", desc: "La Nona sinfonia come annuncio del dramma musicale." },
+        { nome: "Eschilo", desc: "L'«Orestea» come modello della trilogia tragica." },
+        { nome: "Michail Bakunin", desc: "Compagno di barricata a Dresda nel 1849." }
+      ]
+    },
+    {
+      id: "maurras",
+      nome: "Charles Maurras",
+      anni: "1868 – 1952",
+      colore: "#ffe8c0", coloreBordo: "#6a4a10",
+      bio: "Scrittore e polemista provenzale, nato a Martigues. Critico letterario e poeta di gusto classico, diventa con l'affare Dreyfus il principale teorico del nazionalismo monarchico francese e guida per mezzo secolo l'Action française, movimento e quotidiano. La sua influenza sulla destra intellettuale europea, in Francia, Belgio, Spagna e Portogallo, è vastissima.",
+      nota: "Antidreyfusardo, teorizza un antisemitismo «di Stato» e l'esclusione di ebrei, protestanti, massoni e stranieri naturalizzati dalla vita nazionale. Nel 1926 la Santa Sede condanna l'Action française, condanna revocata nel 1939. Sostiene il regime di Vichy; nel 1945 è condannato all'ergastolo per intelligenza con il nemico ed è liberato per motivi di salute poco prima di morire.",
+      opere: [
+        ["Le Chemin de Paradis", 1895], ["Enquête sur la monarchie", 1900],
+        ["Anthinéa", 1901], ["L'Avenir de l'intelligence", 1905],
+        ["Kiel et Tanger", 1910], ["Dictionnaire politique et critique", 1932],
+        ["Mes idées politiques", 1937]
+      ],
+      idee: [
+        {
+          nome: "Nazionalismo integrale", colore: "#ffe8c0", size: 16,
+          desc: "La nazione è il bene politico supremo e ogni scelta va giudicata dal suo interesse. Portato fino in fondo, il nazionalismo conduce per Maurras alla monarchia: è «integrale» perché ne trae tutte le conseguenze.",
+          opere: [["Enquête sur la monarchie", 1900], ["Mes idées politiques", 1937]],
+          lune: [
+            { nome: "La nazione prima", desc: "Il criterio di ogni decisione politica." },
+            { nome: "Action française", desc: "La lega e il quotidiano, dal 1899 e dal 1908." }
+          ]
+        },
+        {
+          nome: "Monarchia", colore: "#f0c060", size: 14,
+          desc: "Una monarchia ereditaria, antiparlamentare e decentrata: il re garantisce la continuità che i partiti e le elezioni distruggono, mentre province e corpi intermedi ritrovano le loro libertà.",
+          opere: [["Enquête sur la monarchie", 1900]],
+          lune: [
+            { nome: "Ereditarietà", desc: "La successione sottratta al voto e alle fazioni." },
+            { nome: "Decentramento", desc: "Il re sopra, le libertà locali sotto." }
+          ]
+        },
+        {
+          nome: "Empirismo organizzatore", colore: "#a8c8e8", size: 12,
+          desc: "Il metodo di Maurras: non principi astratti ma le lezioni dell'esperienza storica, osservata come un naturalista osserva la natura. Da Comte riprende il positivismo, rovesciandolo contro la democrazia.",
+          opere: [["Enquête sur la monarchie", 1900], ["Kiel et Tanger", 1910]],
+          lune: [
+            { nome: "Positivismo", desc: "La politica come scienza dei fatti." },
+            { nome: "Lezioni della storia", desc: "Ciò che ha funzionato a lungo merita fiducia." }
+          ]
+        },
+        {
+          nome: "Politica innanzitutto", colore: "#d86858", size: 13,
+          desc: "La formula indica un ordine di urgenza, non di valore: prima di ogni riforma morale o religiosa bisogna cambiare le istituzioni, perché solo un buon ordine politico rende possibile il resto.",
+          opere: [["Mes idées politiques", 1937]],
+          lune: [
+            { nome: "Ordine dei mezzi", desc: "Il politico viene prima nel tempo, non nella dignità." },
+            { nome: "Condanna del 1926", desc: "Roma vi vide la subordinazione della religione alla politica." }
+          ]
+        },
+        {
+          nome: "Paese reale e paese legale", colore: "#b8a878", size: 12,
+          desc: "La distinzione più fortunata di Maurras: da una parte la Francia concreta delle famiglie, dei mestieri, delle province; dall'altra le istituzioni della Repubblica, i partiti, l'amministrazione, che la rappresentano male.",
+          opere: [["Dictionnaire politique et critique", 1932]],
+          lune: [
+            { nome: "Corpi intermedi", desc: "Famiglia, mestiere, comune, provincia." },
+            { nome: "Contro i partiti", desc: "Il paese legale come finzione." }
+          ]
+        },
+        {
+          nome: "Classicismo", colore: "#efe4ff", size: 12,
+          desc: "Contro il romanticismo, accusato di aver portato in arte e in politica l'individualismo e il disordine, Maurras difende la misura, la forma e la tradizione greco-latina e mediterranea. Il viaggio in Grecia di «Anthinéa» ne è il manifesto.",
+          opere: [["Anthinéa", 1901], ["L'Avenir de l'intelligence", 1905]],
+          lune: [
+            { nome: "Atene", desc: "La bellezza come ordine." },
+            { nome: "Contro il romanticismo", desc: "Rousseau e la rivoluzione come malattia del gusto." },
+            { nome: "Provenza", desc: "Il Félibrige di Mistral e il Mediterraneo." }
+          ]
+        },
+        {
+          nome: "Cattolicesimo d'ordine", colore: "#d8c8a8", size: 11,
+          desc: "Agnostico, Maurras difende la Chiesa cattolica come istituzione che ha dato forma alla civiltà francese e garantisce l'ordine sociale. La sua apologia di una Chiesa senza fede personale gli attira la condanna romana del 1926.",
+          opere: [["Le Chemin de Paradis", 1895]],
+          lune: [
+            { nome: "Agnosticismo", desc: "La fede non è sua, la Chiesa sì." },
+            { nome: "Chiesa e ordine", desc: "La religione come struttura della società." }
+          ]
+        },
+        {
+          nome: "Antisemitismo di Stato", colore: "#6a5a5a", size: 10,
+          desc: "Dall'affare Dreyfus in poi Maurras denuncia quattro «Stati confederati» (ebrei, protestanti, massoni e stranieri naturalizzati) accusati di dominare la Repubblica. È il nucleo esclusivo del suo nazionalismo, che sotto Vichy appoggia le leggi antiebraiche.",
+          opere: [["Dictionnaire politique et critique", 1932]],
+          lune: [
+            { nome: "Affare Dreyfus", desc: "La campagna antidreyfusarda come atto di nascita." },
+            { nome: "Vichy", desc: "Il sostegno al regime di Pétain e la condanna del 1945." }
+          ]
+        }
+      ],
+      influenze: [
+        { nome: "Auguste Comte", desc: "Il positivismo e l'idea di una scienza sociale dell'ordine." },
+        { nome: "Joseph de Maistre", desc: "La critica controrivoluzionaria del 1789." },
+        { nome: "Louis de Bonald", desc: "La società come ordine naturale e gerarchico." },
+        { nome: "Frédéric Mistral", desc: "Il Félibrige e la cultura provenzale." },
+        { nome: "Hippolyte Taine", desc: "Le origini della Francia contemporanea e la critica dell'astrazione rivoluzionaria." }
+      ]
+    },
+    {
+      id: "brasillach",
+      nome: "Robert Brasillach",
+      anni: "1909 – 1945",
+      colore: "#ff80b0", coloreBordo: "#5a0a30",
+      bio: "Scrittore francese nato a Perpignan, normalista, critico letterario dell'«Action française» dal 1931. Romanziere e poeta dalla scrittura leggera e nostalgica, scrive con il cognato Maurice Bardèche una storia del cinema. Negli anni Trenta si avvicina al fascismo e dal 1937 dirige il settimanale «Je suis partout».",
+      nota: "Durante l'occupazione «Je suis partout» sostiene la collaborazione e pubblica articoli violentemente antisemiti e denunce di persone. Arrestato nel 1944, è condannato a morte per intelligenza con il nemico e fucilato nel febbraio 1945. Una petizione di scrittori, firmata tra gli altri da Mauriac e Camus, chiese invano la grazia a de Gaulle. Il caso è rimasto al centro del dibattito sulla responsabilità degli intellettuali.",
+      opere: [
+        ["Présence de Virgile", 1931], ["Histoire du cinéma (con Bardèche)", 1935],
+        ["Léon Degrelle et l'avenir de Rex", 1936], ["Les Cadets de l'Alcazar (con Massis)", 1936],
+        ["Comme le temps passe", 1937], ["Pierre Corneille", 1938],
+        ["Les Sept Couleurs", 1939], ["Notre avant-guerre", 1941], ["Poèmes de Fresnes", 1946]
+      ],
+      idee: [
+        {
+          nome: "Critica letteraria", colore: "#d8c8f0", size: 13,
+          desc: "Brasillach è anzitutto un critico: alla pagina letteraria dell'«Action française» recensisce il romanzo contemporaneo, mentre i suoi saggi su Virgilio e Corneille cercano negli antichi e nei classici una lezione di grandezza e di semplicità.",
+          opere: [["Présence de Virgile", 1931], ["Pierre Corneille", 1938]],
+          lune: [
+            { nome: "Virgilio", desc: "Il poeta della terra e della patria." },
+            { nome: "Corneille", desc: "L'eroismo della volontà." }
+          ]
+        },
+        {
+          nome: "Cinema", colore: "#a8c0e0", size: 11,
+          desc: "Appassionato di cinema, ne scrive la storia con Bardèche nel 1935, trattandolo come un'arte popolare capace di creare miti moderni.",
+          opere: [["Histoire du cinéma (con Bardèche)", 1935]],
+          lune: [
+            { nome: "Chaplin e il muto", desc: "La predilezione per l'arte delle origini." },
+            { nome: "Arte popolare", desc: "Il cinema come nuova epica." }
+          ]
+        },
+        {
+          nome: "Giovinezza e amicizia", colore: "#f0d8a0", size: 13,
+          desc: "Il tema più personale: la giovinezza come età della poesia, dell'amicizia e delle vacanze, che il tempo porta via. «Notre avant-guerre» racconta gli anni Trenta come una stagione felice e perduta.",
+          opere: [["Comme le temps passe", 1937], ["Notre avant-guerre", 1941]],
+          lune: [
+            { nome: "Il tempo che passa", desc: "La nostalgia come tono di tutta l'opera." },
+            { nome: "Cameratismo", desc: "L'amicizia dei giovani come forma di comunità." }
+          ]
+        },
+        {
+          nome: "Fascismo come poesia", colore: "#e04848", size: 15,
+          desc: "Per Brasillach il fascismo è anzitutto un'emozione estetica e giovanile: canti, raduni, campi, la gioia di una comunità. Lo descrive come la grande poesia del secolo, più che come una dottrina.",
+          opere: [["Notre avant-guerre", 1941], ["Les Sept Couleurs", 1939]],
+          lune: [
+            { nome: "Estetica politica", desc: "La politica vissuta come spettacolo e festa." },
+            { nome: "Norimberga 1937", desc: "Il raduno nazista osservato con fascinazione." }
+          ]
+        },
+        {
+          nome: "Fascismi europei", colore: "#8fb0d8", size: 12,
+          desc: "Brasillach segue e celebra i movimenti fascisti stranieri: dedica un libro a Degrelle e a Rex, racconta l'assedio dell'Alcázar di Toledo, guarda alla Falange e alla Guardia di Ferro come esempi di una gioventù europea in rivolta.",
+          opere: [["Léon Degrelle et l'avenir de Rex", 1936], ["Les Cadets de l'Alcazar (con Massis)", 1936]],
+          lune: [
+            { nome: "Rex", desc: "Il libro del 1936 su Degrelle." },
+            { nome: "Spagna", desc: "L'Alcázar e la Falange." }
+          ]
+        },
+        {
+          nome: "Je suis partout", colore: "#8a7a80", size: 13,
+          desc: "Il settimanale diretto da Brasillach diventa durante l'occupazione uno dei principali organi della collaborazione, con campagne antisemite e denunce nominative. È la parte della sua attività per cui fu processato.",
+          opere: [["Articoli su «Je suis partout»", 1941]],
+          lune: [
+            { nome: "Collaborazione", desc: "Il sostegno alla Germania dal 1940." },
+            { nome: "Denunce", desc: "Articoli che indicavano persone da perseguire." },
+            { nome: "Rottura del 1943", desc: "Lascia la direzione del giornale." }
+          ]
+        },
+        {
+          nome: "Processo e fucilazione", colore: "#6a5a6a", size: 12,
+          desc: "Il processo del gennaio 1945 dura poche ore. La petizione per la grazia firmata da molti scrittori, compresi avversari politici, pone la domanda se uno scrittore possa essere condannato a morte per ciò che ha scritto. In carcere compone i «Poemi di Fresnes».",
+          opere: [["Poèmes de Fresnes", 1946]],
+          lune: [
+            { nome: "La petizione", desc: "Mauriac, Camus, Valéry e altri chiedono la grazia." },
+            { nome: "Responsabilità dello scrittore", desc: "Un caso discusso ancora oggi." }
+          ]
+        }
+      ],
+      influenze: [
+        { id: "maurras", nome: "Charles Maurras", desc: "Il maestro dell'Action française, dove inizia come critico." },
+        { nome: "Virgilio", desc: "Il classico a cui dedica il primo libro." },
+        { nome: "Pierre Corneille", desc: "Il teatro dell'eroismo." },
+        { nome: "Henri Massis", desc: "Coautore e mentore nell'ambiente dell'Action française." },
+        { nome: "Thierry Maulnier", desc: "Amico e compagno di generazione." }
+      ]
+    },
+    {
+      id: "mussolini",
+      nome: "Benito Mussolini",
+      anni: "1883 – 1945",
+      colore: "#9a9a9a", coloreBordo: "#0a0a0a",
+      bio: "Politico italiano nato a Predappio. Socialista rivoluzionario e direttore dell'«Avanti!», nel 1914 rompe con il partito schierandosi per l'intervento in guerra. Nel 1919 fonda i Fasci di combattimento, nel 1922 ottiene il governo dopo la marcia su Roma e dal 1925 instaura una dittatura. Più politico che teorico, firma con Gentile la «Dottrina del fascismo».",
+      nota: "Il regime fascista soppresse le libertà politiche e sindacali e ricorse alla violenza squadrista e all'omicidio di oppositori, come Giacomo Matteotti (1924). Condusse guerre coloniali in Libia ed Etiopia, con l'uso di gas tossici, promulgò le leggi razziali nel 1938 e trascinò l'Italia nella guerra a fianco della Germania. Deposto nel 1943, guidò la Repubblica Sociale Italiana sotto il controllo tedesco e fu fucilato dai partigiani nell'aprile 1945.",
+      opere: [
+        ["La filosofia della forza", 1908], ["Il Trentino veduto da un socialista", 1911],
+        ["Programma di San Sepolcro", 1919], ["Diario di guerra", 1923],
+        ["Discorso del 3 gennaio", 1925], ["Discorso dell'Ascensione", 1927],
+        ["La dottrina del fascismo (con Gentile)", 1932], ["Storia di un anno", 1944]
+      ],
+      idee: [
+        {
+          nome: "Dal socialismo all'intervento", colore: "#d86858", size: 13,
+          desc: "Il giovane Mussolini è un socialista rivoluzionario, lettore di Sorel e di Nietzsche, che crede nella violenza delle minoranze attive più che nelle leggi della storia. Nel 1914 la scelta per la guerra lo porta fuori dal partito e verso un nazionalismo sociale.",
+          opere: [["La filosofia della forza", 1908], ["Il Trentino veduto da un socialista", 1911]],
+          lune: [
+            { nome: "Sorel", desc: "Il sindacalismo rivoluzionario e il mito dello sciopero generale." },
+            { nome: "«Il Popolo d'Italia»", desc: "Il giornale interventista fondato nel 1914." }
+          ]
+        },
+        {
+          nome: "Movimento e squadrismo", colore: "#4a4a4a", size: 13,
+          desc: "I Fasci nascono nel 1919 con un programma radicale e confuso; crescono come forza armata antisocialista nelle campagne, con spedizioni punitive e violenze. La marcia su Roma del 1922 porta Mussolini al governo con l'assenso del re.",
+          opere: [["Programma di San Sepolcro", 1919]],
+          lune: [
+            { nome: "San Sepolcro", desc: "La riunione milanese del marzo 1919." },
+            { nome: "Squadre", desc: "La violenza come strumento di conquista del potere." },
+            { nome: "Marcia su Roma", desc: "Ottobre 1922: la nomina a capo del governo." }
+          ]
+        },
+        {
+          nome: "Stato totalitario", colore: "#c0a070", size: 16,
+          desc: "Nella «Dottrina del fascismo» lo Stato è la realtà superiore che dà senso all'individuo: nulla fuori dallo Stato, nulla contro lo Stato. La parte filosofica del testo è di Gentile; quella politica è di Mussolini.",
+          opere: [["La dottrina del fascismo (con Gentile)", 1932], ["Discorso dell'Ascensione", 1927]],
+          lune: [
+            { nome: "Totalitario", desc: "Il termine, nato come accusa, rivendicato dal regime." },
+            { nome: "Fine dello Stato liberale", desc: "Dal discorso del 3 gennaio 1925 alle leggi fascistissime." }
+          ]
+        },
+        {
+          nome: "Corporativismo", colore: "#9a9a7a", size: 12,
+          desc: "Lavoratori e datori di lavoro inquadrati in corporazioni di categoria sotto il controllo dello Stato, con lo sciopero vietato. Presentato come terza via tra capitalismo e socialismo, funziona soprattutto come strumento di controllo del lavoro.",
+          opere: [["Carta del lavoro", 1927]],
+          lune: [
+            { nome: "Carta del lavoro", desc: "Il documento del 1927." },
+            { nome: "Camera dei fasci e delle corporazioni", desc: "Sostituisce la Camera dei deputati nel 1939." }
+          ]
+        },
+        {
+          nome: "Mito e azione", colore: "#f0c060", size: 12,
+          desc: "Il fascismo si presenta come un movimento che crede nel mito più che nella dottrina: una fede capace di mobilitare le masse. Mussolini lo dichiara apertamente già nel 1922, nel segno di Sorel e di Le Bon.",
+          opere: [["Discorso di Napoli", 1922]],
+          lune: [
+            { nome: "Il mito della nazione", desc: "Una fede da vivere, non una verità da dimostrare." },
+            { nome: "Psicologia delle folle", desc: "Le Bon e l'arte di guidare le masse." }
+          ]
+        },
+        {
+          nome: "Romanità e impero", colore: "#e0b84a", size: 13,
+          desc: "Il regime costruisce un culto di Roma antica (fasci littori, saluto, archeologia monumentale) e lo traduce in politica estera aggressiva, fino alla proclamazione dell'impero dopo la conquista dell'Etiopia nel 1936.",
+          opere: [["Discorso della proclamazione dell'Impero", 1936]],
+          lune: [
+            { nome: "Etiopia", desc: "La guerra del 1935–36, con l'uso di gas." },
+            { nome: "Mito di Roma", desc: "Il passato imperiale come modello del presente." }
+          ]
+        },
+        {
+          nome: "Uomo nuovo fascista", colore: "#d8e8a0", size: 11,
+          desc: "Il regime vuole trasformare gli italiani: organizzazioni giovanili, sport, scuola, campagne demografiche e rurali mirano a un cittadino disciplinato, guerriero e devoto al capo.",
+          opere: [["Discorso dell'Ascensione", 1927]],
+          lune: [
+            { nome: "Gioventù", desc: "Opera nazionale Balilla e Gioventù italiana del littorio." },
+            { nome: "Battaglia demografica", desc: "Più nascite per una nazione più forte." }
+          ]
+        },
+        {
+          nome: "Leggi razziali e guerra", colore: "#6a5a5a", size: 11,
+          desc: "Nel 1938 il regime vara le leggi antiebraiche, che escludono gli ebrei dalla scuola, dagli impieghi e dalle professioni. Nel 1940 entra in guerra con la Germania; dopo il 1943 la Repubblica Sociale collabora alle deportazioni.",
+          opere: [["Manifesto della razza", 1938], ["Storia di un anno", 1944]],
+          lune: [
+            { nome: "1938", desc: "Le leggi razziali e il Manifesto degli scienziati razzisti." },
+            { nome: "Salò", desc: "La Repubblica Sociale Italiana (1943–45)." }
+          ]
+        }
+      ],
+      influenze: [
+        { id: "nietzsche", nome: "Friedrich Nietzsche", desc: "Il saggio giovanile «La filosofia della forza» (1908)." },
+        { id: "gentile", nome: "Giovanni Gentile", desc: "La filosofia dello Stato etico, nella «Dottrina del fascismo»." },
+        { nome: "Georges Sorel", desc: "Il mito e la violenza come motori della storia." },
+        { nome: "Vilfredo Pareto", desc: "La teoria delle élite e della loro circolazione." },
+        { nome: "Gustave Le Bon", desc: "La psicologia delle folle." },
+        { nome: "Karl Marx", desc: "La formazione socialista giovanile." }
       ]
     }
   ],
@@ -2459,6 +2926,149 @@ const DATA = {
       divergenze: [
         ["Religione", "Il riferimento cattolico di José Antonio è centrale; Bardèche guarda al fascismo come etica laica del coraggio."],
         ["Storia", "José Antonio scrive dentro una lotta politica concreta; Bardèche ne ricava, dopo il 1945, un ideale astratto."]
+      ]
+    },
+    {
+      da: "eraclito", a: "nietzsche", titolo: "L'innocenza del divenire",
+      desc: "Nietzsche considera Eraclito il pensatore a lui più affine: in «La filosofia nell'epoca tragica dei Greci» e in «Ecce homo» ne loda il rifiuto dell'essere immobile, il conflitto come legge del mondo e l'immagine del fanciullo che gioca.",
+      divergenze: [
+        ["Logos", "Eraclito cerca una legge comune e razionale dietro il mutamento; Nietzsche vede soltanto prospettive e volontà di potenza."],
+        ["Ritorno", "Il fuoco eracliteo si accende e si spegne con misura; l'eterno ritorno di Nietzsche è una prova esistenziale da affermare."]
+      ]
+    },
+    {
+      da: "eraclito", a: "spengler", titolo: "La tesi del 1904",
+      desc: "Spengler si laurea a Halle con una dissertazione sul pensiero metafisico fondamentale di Eraclito. Il divenire, la lotta e il destino restano poi al centro della sua morfologia delle civiltà.",
+      divergenze: [
+        ["Legge", "Per Eraclito il logos è uno e comune; per Spengler ogni civiltà ha la sua anima e la sua verità."],
+        ["Tempo", "In Eraclito il cosmo è eterno; in Spengler le civiltà nascono, fioriscono e muoiono come organismi."]
+      ]
+    },
+    {
+      da: "eraclito", a: "platone", titolo: "Il flusso e le idee",
+      desc: "Platone conosce l'eraclitismo attraverso Cratilo, che secondo Aristotele fu uno dei suoi primi maestri. Ne accetta la lezione per il mondo sensibile, sempre in movimento, ma proprio per questo cerca nelle idee una realtà stabile che sfugga al flusso.",
+      divergenze: [
+        ["Essere", "Per Eraclito il divenire è la realtà stessa; per Platone è solo l'immagine di un essere immutabile."],
+        ["Conflitto", "Eraclito fa della guerra un principio; Platone cerca una città giusta in cui le parti stiano in armonia."]
+      ]
+    },
+    {
+      da: "eraclito", a: "heidegger", titolo: "Logos e physis",
+      desc: "Heidegger dedica a Eraclito corsi universitari (1943–44), il saggio «Logos» (1951) e un seminario con Eugen Fink (1966–67). Vi legge un pensiero dell'essere anteriore alla metafisica, in cui verità significa uscire dal nascondimento.",
+      divergenze: [
+        ["Traduzione", "Heidegger ripensa radicalmente parole come logos e physis, allontanandosi dalla filologia corrente."],
+        ["Polemos", "La guerra eraclitea diventa in Heidegger confronto e separazione originaria, non conflitto armato."]
+      ]
+    },
+    {
+      da: "wagner", a: "nietzsche", tipo: "affinita", titolo: "Amicizia e rottura",
+      desc: "Tra il 1868 e il 1876 il giovane Nietzsche frequenta assiduamente Wagner a Tribschen e gli dedica «La nascita della tragedia». Dopo il primo festival di Bayreuth si allontana, e negli ultimi scritti («Il caso Wagner», «Nietzsche contra Wagner») ne fa il simbolo della decadenza moderna.",
+      convergenze: [
+        ["Tragedia greca", "Entrambi vogliono far rinascere lo spirito tragico nella cultura tedesca."],
+        ["Schopenhauer", "Il comune maestro degli anni dell'amicizia."]
+      ],
+      divergenze: [
+        ["Parsifal", "Nietzsche vede nel ritorno di Wagner al cristianesimo una resa al pessimismo e all'ideale ascetico."],
+        ["Nazionalismo", "Nietzsche disprezza il nazionalismo tedesco e l'antisemitismo dell'ambiente di Bayreuth."]
+      ]
+    },
+    {
+      da: "wagner", a: "locchi", titolo: "La nascita del mito",
+      desc: "Per Locchi il dramma musicale di Wagner è il luogo in cui nasce il mito sovrumanista, che Nietzsche porterà al concetto. Dedica a questo rapporto il saggio «Wagner, Nietzsche e il mito sovrumanista».",
+      divergenze: [
+        ["Redenzione", "Il Wagner tardo cerca redenzione e rinuncia; Locchi valorizza il Wagner dell'«Anello» e del mito eroico."]
+      ]
+    },
+    {
+      da: "maurras", a: "brasillach", titolo: "La scuola dell'Action française",
+      desc: "Brasillach entra giovanissimo nella pagina letteraria dell'«Action française» e vi resta per anni come critico. Da Maurras eredita il classicismo e il nazionalismo; se ne allontana passando al fascismo e alla collaborazione con la Germania, che Maurras rifiuta.",
+      divergenze: [
+        ["Germania", "Maurras resta germanofobo; Brasillach sostiene la collaborazione."],
+        ["Fascismo", "Maurras diffida dei movimenti di massa; Brasillach ne è affascinato."]
+      ]
+    },
+    {
+      da: "maurras", a: "degrelle", titolo: "Il paese reale",
+      desc: "Il giovane Degrelle legge Maurras e l'Action française, molto diffusa nel Belgio francofono cattolico. Il quotidiano di Rex si chiamerà «Le Pays réel», riprendendo la celebre distinzione maurrassiana.",
+      divergenze: [
+        ["Monarchia", "Maurras pensa a una restaurazione dinastica; Degrelle a un movimento di massa guidato da un capo."],
+        ["Germania", "Degrelle collabora con il Reich; Maurras resta antitedesco."]
+      ]
+    },
+    {
+      da: "maurras", a: "bardeche", titolo: "Gli anni della formazione",
+      desc: "Bardèche si forma, come Brasillach, nell'ambiente dell'Action française degli anni Venti e Trenta. Dopo il 1945 ne prende le distanze in nome di un fascismo europeo che Maurras non aveva mai condiviso.",
+      divergenze: [
+        ["Nazione o Europa", "Maurras resta un nazionalista francese; Bardèche pensa a un neofascismo europeo."]
+      ]
+    },
+    {
+      da: "brasillach", a: "bardeche", tipo: "affinita", titolo: "Cognati e coautori",
+      desc: "Compagni all'École normale supérieure, Brasillach e Bardèche diventano cognati quando Bardèche sposa la sorella di Brasillach. Scrivono insieme la storia del cinema e quella della guerra di Spagna. Dopo la fucilazione di Brasillach, Bardèche fa della sua memoria la ragione del proprio impegno politico.",
+      convergenze: [
+        ["Cinema", "La storia del cinema scritta a quattro mani nel 1935."],
+        ["Fascismo", "Lo stesso fascismo letterario, giovanile ed europeo."]
+      ],
+      divergenze: [
+        ["Temperamento", "Brasillach è poeta e polemista; Bardèche studioso e saggista."]
+      ]
+    },
+    {
+      da: "brasillach", a: "degrelle", tipo: "affinita", titolo: "L'avvenire di Rex",
+      desc: "Nel 1936, all'apice del successo di Rex, Brasillach dedica a Degrelle un libro entusiasta, in cui vede nel giovane capo belga l'incarnazione di una nuova generazione europea.",
+      convergenze: [
+        ["Giovinezza", "Il fascismo come movimento di giovani contro una politica invecchiata."]
+      ],
+      divergenze: [
+        ["Ruolo", "Brasillach osserva e racconta; Degrelle guida un partito e poi combatte."]
+      ]
+    },
+    {
+      da: "nietzsche", a: "mussolini", titolo: "La filosofia della forza",
+      desc: "Nel 1908 il giovane socialista Mussolini scrive un saggio su Nietzsche, di cui lo attrae l'idea di una minoranza capace di imporre nuovi valori. Il richiamo a Nietzsche resterà nella retorica del regime, spesso in forma semplificata.",
+      divergenze: [
+        ["Stato", "Nietzsche chiama lo Stato «il più freddo dei mostri»; il fascismo ne fa la realtà suprema."],
+        ["Masse", "Nietzsche disprezza il gregge; Mussolini costruisce un regime di massa."]
+      ]
+    },
+    {
+      da: "gentile", a: "mussolini", tipo: "affinita", titolo: "La dottrina del fascismo",
+      desc: "Gentile è ministro dell'Istruzione nel primo governo Mussolini (1922–24), scrive il «Manifesto degli intellettuali fascisti» (1925) e la parte filosofica della «Dottrina del fascismo» (1932), firmata da Mussolini. Aderisce alla Repubblica Sociale e viene ucciso da partigiani nel 1944.",
+      convergenze: [
+        ["Stato", "Lo Stato come realtà etica che comprende l'individuo."],
+        ["Antiliberalismo", "Il rifiuto dello Stato agnostico e neutrale."]
+      ],
+      divergenze: [
+        ["Filosofia e potere", "Per Gentile il fascismo è attuazione dell'idealismo; per Mussolini uno strumento di potere da adattare alle circostanze."],
+        ["Chiesa", "Gentile è contrario ai Patti Lateranensi del 1929, che Mussolini firma."]
+      ]
+    },
+    {
+      da: "mussolini", a: "evola", tipo: "affinita", titolo: "Il regime e l'eretico",
+      desc: "Evola si colloca a destra del fascismo e ne critica il carattere borghese e di massa; nel 1941 Mussolini approva la sua «Sintesi di dottrina della razza». Dopo la liberazione dal Gran Sasso nel 1943 Evola è tra coloro che incontrano Mussolini in Germania.",
+      convergenze: [
+        ["Antidemocrazia", "Il rifiuto del liberalismo e del parlamentarismo."],
+        ["Mito di Roma", "Roma e l'impero come riferimenti."]
+      ],
+      divergenze: [
+        ["Tradizione", "Evola vuole uno Stato sacro e gerarchico; il fascismo è per lui troppo moderno, populista e legato alla Chiesa."],
+        ["Masse", "Evola diffida della mobilitazione di massa che è al centro del regime."]
+      ]
+    },
+    {
+      da: "mussolini", a: "primoderivera", titolo: "Un esempio, non un modello",
+      desc: "José Antonio incontra Mussolini a Roma nel 1933 e guarda al fascismo italiano come all'esempio di un movimento nazionale che ha vinto. Rivendica però per la Falange un carattere spagnolo e cattolico, e rifiuta di considerarla una copia.",
+      divergenze: [
+        ["Stato", "Per Mussolini lo Stato è tutto; per José Antonio è uno strumento della nazione."],
+        ["Religione", "La Falange pone il cattolicesimo al centro; il fascismo lo usa come alleato."]
+      ]
+    },
+    {
+      da: "mussolini", a: "degrelle", titolo: "Il sostegno di Roma",
+      desc: "Negli anni del successo di Rex Degrelle è ricevuto da Mussolini e il movimento riceve finanziamenti italiani. Dal 1940 il suo riferimento diventa però la Germania nazionalsocialista.",
+      divergenze: [
+        ["Religione", "Rex nasce dall'Azione cattolica; il fascismo italiano è più laico."],
+        ["Germania", "Degrelle sceglie l'integrazione nel Reich, non il modello italiano."]
       ]
     }
   ],
@@ -2769,7 +3379,85 @@ const DATA = {
     { da: "drieu/Decadenza della Francia", a: "primoderivera/Rigenerazione della Spagna", tipo: "affine",
       nota: "Due nazioni viste come esauste e da rigenerare con un movimento giovane e nazionale." },
     { da: "evola/Imperium", a: "primoderivera/Unità di destino nell'universale", tipo: "affine",
-      nota: "Una vocazione imperiale come compito spirituale; in José Antonio però legata alla storia cattolica della Spagna." }
+      nota: "Una vocazione imperiale come compito spirituale; in José Antonio però legata alla storia cattolica della Spagna." },
+    { da: "eraclito/Il fanciullo che gioca", a: "nietzsche/Eterno ritorno", tipo: "eredita",
+      nota: "Il gioco innocente del mondo, senza scopo esterno: Nietzsche riprende l'immagine eraclitea del fanciullo." },
+    { da: "eraclito/Unità dei contrari", a: "nietzsche/Apollineo e dionisiaco", tipo: "affine",
+      nota: "Due principi opposti che si tengono a vicenda e generano l'arte e il mondo." },
+    { da: "eraclito/Divenire", a: "platone/Teoria delle idee", tipo: "contrasto",
+      nota: "Platone accetta il flusso per il mondo sensibile, ma pone le idee immutabili come vera realtà." },
+    { da: "eraclito/Divenire", a: "spengler/Morfologia della storia", tipo: "affine",
+      nota: "Il divenire come forma della realtà storica: la tesi giovanile su Eraclito precede la morfologia delle civiltà." },
+    { da: "eraclito/Logos", a: "heidegger/Linguaggio e poesia", tipo: "eredita",
+      nota: "Nel saggio «Logos» Heidegger legge il logos eracliteo come raccolta e come origine del dire." },
+    { da: "eraclito/Armonia nascosta", a: "heidegger/Verità come aletheia", tipo: "eredita",
+      nota: "La natura che ama nascondersi diventa per Heidegger il segno della verità come svelamento." },
+    { da: "eraclito/Polemos", a: "schmitt/Il concetto del politico", tipo: "affine",
+      nota: "Il conflitto come principio che distingue e ordina: amico e nemico come forma del politico." },
+    { da: "eraclito/Polemos", a: "junger/Esperienza della guerra", tipo: "affine",
+      nota: "La guerra come forza che rivela e trasforma; Jünger ne fa però un'esperienza vissuta e moderna." },
+    { da: "eraclito/Divenire", a: "gentile/Riforma della dialettica", tipo: "affine",
+      nota: "Da Eraclito, attraverso Hegel, la realtà come processo e come unità di opposti." },
+
+    { da: "wagner/Opera d'arte totale", a: "nietzsche/Apollineo e dionisiaco", tipo: "eredita",
+      nota: "«La nascita della tragedia», dedicata a Wagner, vede nel suo dramma musicale la rinascita dello spirito dionisiaco." },
+    { da: "wagner/Redenzione e rinuncia", a: "nietzsche/Genealogia della morale", tipo: "contrasto",
+      nota: "Per Nietzsche il Parsifal è il trionfo dell'ideale ascetico che la genealogia della morale smaschera." },
+    { da: "wagner/Il mito", a: "locchi/Wagner e la musica", tipo: "eredita",
+      nota: "Il mito musicale wagneriano come origine della nuova visione del mondo." },
+    { da: "wagner/Il mito", a: "mussolini/Mito e azione", tipo: "affine",
+      nota: "Il mito come forza che unisce un popolo; in politica diventa strumento di mobilitazione." },
+    { da: "wagner/Redenzione e rinuncia", a: "evola/Imperium", tipo: "contrasto",
+      nota: "In «Il mistero del Graal» Evola giudica il Parsifal di Wagner una lettura cristiana e sentimentale del mito imperiale del Graal." },
+
+    { da: "maurras/Paese reale e paese legale", a: "degrelle/Contro la partitocrazia", tipo: "eredita",
+      nota: "Il quotidiano di Rex si chiama «Le Pays réel»: la polemica contro i partiti riprende la formula di Maurras." },
+    { da: "maurras/Classicismo", a: "brasillach/Critica letteraria", tipo: "eredita",
+      nota: "Il gusto classico e il culto di Virgilio e Corneille vengono dalla scuola dell'Action française." },
+    { da: "maurras/Politica innanzitutto", a: "schmitt/Il concetto del politico", tipo: "affine",
+      nota: "Il primato del politico come sfera della decisione e dell'ordine." },
+    { da: "maurras/Cattolicesimo d'ordine", a: "schmitt/Forma cattolica e katechon", tipo: "affine",
+      nota: "La Chiesa come forma che dà ordine alla società; in Maurras senza fede personale, in Schmitt con una teologia." },
+    { da: "maurras/Monarchia", a: "raspail/Legittimismo", tipo: "affine",
+      nota: "La fedeltà al re come principio di continuità, dottrinale in Maurras e malinconica in Raspail." },
+    { da: "maurras/Monarchia", a: "evola/Imperium", tipo: "contrasto",
+      nota: "Maurras giustifica la monarchia con l'esperienza storica e l'utilità; per Evola la regalità ha un fondamento sacro." },
+    { da: "maurras/Nazionalismo integrale", a: "drieu/Europa contro le patrie", tipo: "contrasto",
+      nota: "La nazione come bene supremo contro il superamento delle patrie in un'Europa unita." },
+    { da: "maurras/Nazionalismo integrale", a: "debenoist/Impero e federalismo", tipo: "contrasto",
+      nota: "De Benoist critica lo Stato-nazione centralizzato che il nazionalismo francese ha ereditato dalla Rivoluzione." },
+    { da: "maurras/Antisemitismo di Stato", a: "brasillach/Je suis partout", tipo: "eredita",
+      nota: "L'antisemitismo dell'Action française si radicalizza nelle campagne di «Je suis partout» sotto l'occupazione." },
+
+    { da: "brasillach/Fascismo come poesia", a: "bardeche/Fascismo come idea", tipo: "eredita",
+      nota: "Il fascismo come stile e tipo umano più che come programma: Bardèche sviluppa l'intuizione di Brasillach." },
+    { da: "brasillach/Fascismo come poesia", a: "primoderivera/Stile e poesia", tipo: "affine",
+      nota: "La politica come poesia: Brasillach ammira nella Falange proprio questa dimensione." },
+    { da: "brasillach/Cinema", a: "bardeche/Storia del cinema", tipo: "affine",
+      nota: "La stessa opera, scritta a quattro mani nel 1935." },
+    { da: "brasillach/Fascismi europei", a: "degrelle/Christus Rex", tipo: "affine",
+      nota: "Il libro del 1936 celebra Rex come movimento della gioventù cattolica." },
+    { da: "brasillach/Processo e fucilazione", a: "bardeche/Memoria di Brasillach", tipo: "eredita",
+      nota: "La fucilazione del 1945 è all'origine dell'impegno politico di Bardèche." },
+
+    { da: "gentile/Stato etico", a: "mussolini/Stato totalitario", tipo: "eredita",
+      nota: "La concezione dello Stato nella «Dottrina del fascismo» viene dalla filosofia di Gentile." },
+    { da: "nietzsche/Volontà di potenza", a: "mussolini/Dal socialismo all'intervento", tipo: "eredita",
+      nota: "Il saggio del 1908 legge Nietzsche come filosofo della forza e delle minoranze attive." },
+    { da: "mussolini/Corporativismo", a: "primoderivera/Nazionalsindacalismo", tipo: "affine",
+      nota: "Lavoratori e imprenditori in un'unica organizzazione di settore: il modello italiano e la sua variante spagnola." },
+    { da: "mussolini/Romanità e impero", a: "evola/Imperium", tipo: "affine",
+      nota: "Roma e l'impero come riferimento comune; per Evola però l'impero è sacro, non coloniale." },
+    { da: "mussolini/Uomo nuovo fascista", a: "codreanu/Uomo nuovo", tipo: "affine",
+      nota: "La trasformazione dell'uomo come scopo: per lo Stato in Italia, per la fede nella Legione." },
+    { da: "mussolini/Stato totalitario", a: "primoderivera/Unità di destino nell'universale", tipo: "contrasto",
+      nota: "Per Mussolini lo Stato è tutto; per José Antonio è uno strumento al servizio della missione nazionale." },
+    { da: "spengler/Cesarismo", a: "mussolini/Stato totalitario", tipo: "affine",
+      nota: "Spengler vede in Mussolini un esempio del cesarismo che chiude l'epoca della democrazia." },
+    { da: "mussolini/Movimento e squadrismo", a: "junger/Esperienza della guerra", tipo: "affine",
+      nota: "Il reducismo: i Fasci reclutano tra gli ex combattenti e gli arditi, il nazionalismo di Jünger nasce dalla trincea." },
+    { da: "mussolini/Leggi razziali e guerra", a: "evola/Razza dello spirito", tipo: "affine",
+      nota: "Nel 1941 Mussolini approva la «Sintesi di dottrina della razza» di Evola, nel clima delle leggi razziali." }
   ]
 };
 const TIPI = {
