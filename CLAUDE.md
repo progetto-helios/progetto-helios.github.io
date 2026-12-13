@@ -8,7 +8,7 @@ Collegare autori e concetti per aiutare chi legge a capirli. La metafora visiva 
 
 ## Autori presenti
 
-Evola, Guénon, Nietzsche, Gentile, Spengler, Jünger, Platone, Schmitt, Heidegger, Drieu La Rochelle, Codreanu, Degrelle, Bardèche, Locchi, de Benoist, Raspail, Venner, Faye.
+Evola, Guénon, Nietzsche, Gentile, Spengler, Jünger, Platone, Schmitt, Heidegger, Drieu La Rochelle, Codreanu, Degrelle, Bardèche, Locchi, de Benoist, Raspail, Venner, Faye, José Antonio Primo de Rivera.
 
 ## Come si aggiunge un autore
 

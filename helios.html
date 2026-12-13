@@ -218,7 +218,7 @@
   <div><svg><line x1="1" y1="5" x2="34" y2="5" stroke="#7fc8ff" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></svg>affinità</div>
   <div><svg><line x1="0" y1="5" x2="34" y2="5" stroke="#ff7a7a" stroke-width="2" stroke-dasharray="9 6"/></svg>contrasto</div>
   <div><svg><circle cx="17" cy="5" r="4" fill="none" stroke="rgba(236,230,214,.6)" stroke-dasharray="2 2"/></svg>idea in dialogo con altri</div>
-  <div class="ver">versione 4 · 12/12/2026</div>
+  <div class="ver">versione 5 · 13/12/2026</div>
 </div>
 
 <aside id="panel">
@@ -1600,7 +1600,7 @@ const DATA = {
         { nome: "Charles Maurras", desc: "L'Action française degli anni della formazione." },
         { nome: "Honoré de Balzac", desc: "L'autore a cui dedica la vita di studioso." },
         { nome: "Paul Rassinier", desc: "Ex deportato, poi negazionista, pubblicato e sostenuto da Bardèche." },
-        { nome: "José Antonio Primo de Rivera", desc: "Il fondatore della Falange, modello di fascismo «spirituale»." }
+        { id: "primoderivera", nome: "José Antonio Primo de Rivera", desc: "Il fondatore della Falange, modello di fascismo «spirituale»." }
       ]
     },
     {
@@ -2071,6 +2071,107 @@ const DATA = {
         { id: "schmitt", nome: "Carl Schmitt", desc: "Amico e nemico come criterio del politico." },
         { id: "locchi", nome: "Giorgio Locchi", desc: "Il sovrumanismo e la critica dell'egualitarismo negli anni del GRECE." }
       ]
+    },
+    {
+      id: "primoderivera",
+      nome: "José Antonio Primo de Rivera",
+      anni: "1903 – 1936",
+      colore: "#e04848", coloreBordo: "#1a0808",
+      bio: "Avvocato madrileno, figlio del generale Miguel Primo de Rivera, dittatore di Spagna dal 1923 al 1930. Nel 1933 fonda la Falange Española, che l'anno dopo si fonde con le JONS di Ramiro Ledesma Ramos e Onésimo Redondo. Oratore colto, lettore di Ortega y Gasset, cerca di dare al fascismo spagnolo una forma propria: nazionale, sindacale e cattolica.",
+      nota: "La Falange fu un movimento minoritario (alle elezioni del febbraio 1936 non ottenne seggi) e le sue squadre parteciparono alla violenza politica degli anni della Repubblica. Arrestato nel marzo 1936, José Antonio fu processato e fucilato ad Alicante nel novembre 1936, all'inizio della guerra civile. Il regime di Franco ne fece un mito ufficiale («el Ausente») inglobando la Falange nel partito unico nel 1937; molti falangisti considerarono quell'uso un tradimento delle sue idee. Sepolto nel 1959 nella Valle de los Caídos, è stato traslato in un cimitero di Madrid nel 2023.",
+      opere: [
+        ["Discorso di fondazione della Falange", 1933], ["Puntos iniciales", 1933],
+        ["Norma programática (i 27 punti)", 1934], ["Carta a un militar español", 1934],
+        ["Discorso del Cine Madrid", 1935], ["Germanos contra bereberes", 1935],
+        ["Homenaje y reproche a José Ortega y Gasset", 1935], ["Testamento", 1936],
+        ["Obras completas (postume)", 1942]
+      ],
+      idee: [
+        {
+          nome: "Falange", colore: "#e04848", size: 15,
+          desc: "Fondata con il discorso del Teatro de la Comedia di Madrid (ottobre 1933), la Falange si presenta come un movimento e non come un partito: camicia azzurra, il giogo e le frecce dei Re Cattolici come simbolo, una forte componente giovanile e universitaria.",
+          opere: [["Discorso di fondazione della Falange", 1933], ["Norma programática (i 27 punti)", 1934]],
+          lune: [
+            { nome: "Giogo e frecce", desc: "Il simbolo ripreso da Ferdinando e Isabella." },
+            { nome: "FE de las JONS", desc: "La fusione del 1934 con il gruppo di Ledesma Ramos." },
+            { nome: "Antipartito", desc: "Un movimento che rifiuta la logica dei partiti." }
+          ]
+        },
+        {
+          nome: "Unità di destino nell'universale", colore: "#f0c060", size: 16,
+          desc: "La formula centrale: la Spagna non è una razza, una lingua o un territorio, ma una comunità chiamata a un compito storico universale. La nazione è definita da una missione più che da un'origine, e il suo orizzonte è una «volontà di impero».",
+          opere: [["Puntos iniciales", 1933], ["Norma programática (i 27 punti)", 1934]],
+          lune: [
+            { nome: "Nazione come missione", desc: "Un destino comune, non un dato etnico." },
+            { nome: "Volontà di impero", desc: "Il ritorno della Spagna a un ruolo nel mondo." },
+            { nome: "Contro i separatismi", desc: "L'unità della Spagna sopra le autonomie regionali." }
+          ]
+        },
+        {
+          nome: "Nazionalsindacalismo", colore: "#c87050", size: 14,
+          desc: "L'economia va ordinata in sindacati che riuniscono lavoratori e imprenditori per settore, superando sia il capitalismo liberale sia la lotta di classe marxista. Il programma prevede anche una riforma agraria e la nazionalizzazione del credito.",
+          opere: [["Norma programática (i 27 punti)", 1934], ["Discorso del Cine Madrid", 1935]],
+          lune: [
+            { nome: "Sindacato verticale", desc: "Produttori di uno stesso settore in un'unica organizzazione." },
+            { nome: "Riforma agraria", desc: "La terra a chi la lavora, contro il latifondo." },
+            { nome: "Né capitalismo né marxismo", desc: "Due materialismi da superare." }
+          ]
+        },
+        {
+          nome: "Contro il liberalismo", colore: "#a8a8b8", size: 12,
+          desc: "José Antonio attacca lo Stato liberale nato da Rousseau: un arbitro senza fede che lascia decidere tutto al voto, e un sistema di partiti che divide la nazione. La democrazia del suffragio è per lui la negazione di ogni verità stabile.",
+          opere: [["Discorso di fondazione della Falange", 1933]],
+          lune: [
+            { nome: "Rousseau", desc: "La volontà generale come origine dell'errore liberale." },
+            { nome: "Partiti", desc: "Fazioni che spezzano l'unità nazionale." }
+          ]
+        },
+        {
+          nome: "Stile e poesia", colore: "#e8a0c8", size: 13,
+          desc: "La politica come stile di vita prima che come programma: i popoli si muovono per poesia e non per calcolo, e il militante deve essere «metà monaco e metà soldato». Lo stile del movimento conta quanto le sue idee.",
+          opere: [["Discorso di fondazione della Falange", 1933]],
+          lune: [
+            { nome: "Monaco e soldato", desc: "Disciplina interiore e servizio armato." },
+            { nome: "Poesia che promette", desc: "La politica come appello all'immaginazione." },
+            { nome: "Violenza", desc: "Ammessa come mezzo, con esiti nella violenza di strada degli anni Trenta." }
+          ]
+        },
+        {
+          nome: "Uomo portatore di valori eterni", colore: "#e8e0c0", size: 12,
+          desc: "Contro l'individualismo liberale e il collettivismo, la persona è vista come portatrice di valori eterni, con una dignità che lo Stato deve rispettare. Il riferimento è cattolico, ma il programma prevede la distinzione tra Chiesa e Stato.",
+          opere: [["Norma programática (i 27 punti)", 1934]],
+          lune: [
+            { nome: "Persona", desc: "Né individuo isolato né numero della massa." },
+            { nome: "Cattolicesimo", desc: "Il senso cattolico come parte della tradizione spagnola." }
+          ]
+        },
+        {
+          nome: "Rigenerazione della Spagna", colore: "#d8b070", size: 12,
+          desc: "José Antonio raccoglie il tema della «Spagna invertebrata» di Ortega y Gasset e della generazione del '98: una nazione in decadenza dopo la perdita dell'impero, che deve ritrovare una forma. Dialoga con Ortega e con Unamuno, che nel 1935 assiste a un suo comizio a Salamanca.",
+          opere: [["Homenaje y reproche a José Ortega y Gasset", 1935], ["Germanos contra bereberes", 1935]],
+          lune: [
+            { nome: "Ortega y Gasset", desc: "Il maestro intellettuale, omaggiato e criticato." },
+            { nome: "Generazione del '98", desc: "La crisi dopo la perdita di Cuba e delle Filippine." }
+          ]
+        },
+        {
+          nome: "Il mito dell'Assente", colore: "#7a7080", size: 12,
+          desc: "Fucilato a 33 anni, José Antonio diventa dopo la morte «el Ausente». Il franchismo ne fa un simbolo ufficiale e lo integra nel partito unico; una parte dei falangisti vi vede invece il tradimento del suo programma sociale. Il testamento scritto in carcere esprime il desiderio di riconciliazione tra gli spagnoli.",
+          opere: [["Testamento", 1936]],
+          lune: [
+            { nome: "Alicante 1936", desc: "Il processo e la fucilazione nel novembre 1936." },
+            { nome: "Unificazione del 1937", desc: "Franco fonde Falange e carlisti nel partito unico." },
+            { nome: "Valle de los Caídos", desc: "La sepoltura nel 1959 e la traslazione del 2023." }
+          ]
+        }
+      ],
+      influenze: [
+        { nome: "José Ortega y Gasset", desc: "La Spagna invertebrata e la critica dell'uomo-massa." },
+        { nome: "Miguel de Unamuno", desc: "Il sentimento tragico e la meditazione sulla Spagna." },
+        { nome: "Miguel Primo de Rivera", desc: "Il padre, dittatore dal 1923 al 1930: una memoria da difendere e da superare." },
+        { nome: "Ramiro Ledesma Ramos", desc: "Fondatore delle JONS e del nazionalsindacalismo." },
+        { nome: "Benito Mussolini", desc: "Incontrato a Roma nel 1933: il fascismo come esempio, non come modello da copiare." }
+      ]
     }
   ],
 
@@ -2350,6 +2451,14 @@ const DATA = {
       divergenze: [
         ["Forma", "Raspail scrive una parabola romanzesca e malinconica; Faye un pamphlet politico."],
         ["Speranza", "Per Raspail la resa è quasi inevitabile; Faye scommette sulla rinascita dopo la catastrofe."]
+      ]
+    },
+    {
+      da: "primoderivera", a: "bardeche", titolo: "Il fascismo come stile",
+      desc: "In «Qu'est-ce que le fascisme?» Bardèche guarda alla Falange di José Antonio come alla forma più spirituale e meno compromessa del fascismo, proprio perché sconfitta e senza potere prima della guerra civile. Brasillach, cognato di Bardèche, ne aveva già fatto una figura ammirata.",
+      divergenze: [
+        ["Religione", "Il riferimento cattolico di José Antonio è centrale; Bardèche guarda al fascismo come etica laica del coraggio."],
+        ["Storia", "José Antonio scrive dentro una lotta politica concreta; Bardèche ne ricava, dopo il 1945, un ideale astratto."]
       ]
     }
   ],
@@ -2638,7 +2747,29 @@ const DATA = {
     { da: "spengler/Kultur e Zivilisation", a: "faye/Occidente contro Europa", tipo: "affine",
       nota: "Una civiltà vivente contrapposta alla sua forma meccanica e mercantile." },
     { da: "guenon/Crisi del mondo moderno", a: "faye/Convergenza delle catastrofi", tipo: "affine",
-      nota: "Il mondo moderno destinato a crollare; per Faye però il crollo è materiale e apre a una rinascita, non a una restaurazione." }
+      nota: "Il mondo moderno destinato a crollare; per Faye però il crollo è materiale e apre a una rinascita, non a una restaurazione." },
+    { da: "gentile/Stato etico", a: "primoderivera/Unità di destino nell'universale", tipo: "contrasto",
+      nota: "Per Gentile lo Stato è il fine, la realtà etica stessa; per José Antonio è uno strumento al servizio della missione della nazione." },
+    { da: "primoderivera/Nazionalsindacalismo", a: "drieu/Socialismo fascista", tipo: "affine",
+      nota: "Un socialismo nazionale che vuole superare capitalismo e lotta di classe: in Spagna con i sindacati, in Francia con il partito di Doriot." },
+    { da: "spengler/Socialismo prussiano", a: "primoderivera/Nazionalsindacalismo", tipo: "affine",
+      nota: "Un ordine economico gerarchico e nazionale, contro il liberalismo e contro il marxismo." },
+    { da: "schmitt/Critica del liberalismo", a: "primoderivera/Contro il liberalismo", tipo: "affine",
+      nota: "Il parlamento come discussione senza decisione e lo Stato neutrale come arbitro senza fede: due critiche parallele." },
+    { da: "primoderivera/Stile e poesia", a: "bardeche/Fascismo come idea", tipo: "eredita",
+      nota: "Il fascismo come stile e tipo umano più che come programma: Bardèche lo ricava in gran parte dalla figura di José Antonio." },
+    { da: "primoderivera/Stile e poesia", a: "codreanu/Uomo nuovo", tipo: "affine",
+      nota: "Il militante come asceta e combattente insieme: il «monaco e soldato» falangista e il legionario." },
+    { da: "primoderivera/Stile e poesia", a: "evola/Via dell'azione", tipo: "affine",
+      nota: "La figura del monaco-guerriero; in Evola però con una base metafisica non cristiana." },
+    { da: "nietzsche/Morte di Dio", a: "primoderivera/Uomo portatore di valori eterni", tipo: "contrasto",
+      nota: "Dove Nietzsche annuncia la fine dei valori trascendenti, José Antonio fonda la dignità della persona su valori eterni di matrice cattolica." },
+    { da: "codreanu/Culto della morte", a: "primoderivera/Il mito dell'Assente", tipo: "affine",
+      nota: "Il capo morto giovane trasformato in martire: Codreanu nel 1938, José Antonio nel 1936." },
+    { da: "drieu/Decadenza della Francia", a: "primoderivera/Rigenerazione della Spagna", tipo: "affine",
+      nota: "Due nazioni viste come esauste e da rigenerare con un movimento giovane e nazionale." },
+    { da: "evola/Imperium", a: "primoderivera/Unità di destino nell'universale", tipo: "affine",
+      nota: "Una vocazione imperiale come compito spirituale; in José Antonio però legata alla storia cattolica della Spagna." }
   ]
 };
 const TIPI = {
