@@ -18,7 +18,7 @@ L'utente scrive solo il nome; tutto il resto lo prepara Claude, nell'oggetto `DA
    - `id`, `nome`, `anni`, `colore`, `coloreBordo`;
    - `bio` e `nota`: la nota è storica e neutra, sugli aspetti controversi;
    - `opere`: coppie `[titolo, anno]`;
-   - `idee`: circa 8, ciascuna con `nome`, `colore`, `size`, `desc`, `opere` e `lune` (2–3 per idea, ognuna con `nome` e `desc`);
+   - `idee`: circa 8, ciascuna con `nome`, `colore`, `size`, `desc`, `opere` e `lune` (2–3 per idea, ognuna con `nome`, `desc` e `testo`): `desc` è una frase breve sempre visibile, `testo` è l'approfondimento di 40–60 parole che si apre toccando la luna (che cosa significa il concetto, da dove viene, che ruolo ha nell'idea). Il lettore non ha per forza una formazione classica: spiegare i termini, usare esempi concreti, segnalare critiche e dubbi. Se un dato non è sicuro, scrivere meno invece di riempire;
    - `influenze`: con `id` se l'autore ha già un sistema proprio, così l'astro lontano viene nascosto.
 
    Non servono coordinate: la disposizione è automatica.
@@ -35,7 +35,7 @@ L'utente scrive solo il nome; tutto il resto lo prepara Claude, nell'oggetto `DA
 - **Disposizione automatica a forze**: i ponti e i legami avvicinano gli autori, gli autori più collegati vanno verso il centro. Ogni nuovo autore può riorganizzare la mappa.
 - **Ponti tra autori**: curvatura e posizione delle etichette sono calcolate in automatico.
 - **Legami tra idee**: passando il mouse su un'idea si accendono i suoi legami verso gli altri autori e le idee non collegate si attenuano.
-- **Pannello laterale**: per autori, idee, ponti e influenze, con i pulsanti «Vai a»; nel pannello di un autore le idee dell'elenco sono cliccabili. Aprendo un'idea da un collegamento o dalla ricerca, la vista si avvicina al pianeta e le orbite rallentano finché l'idea resta aperta.
+- **Pannello laterale**: per autori, idee, ponti e influenze, con i pulsanti «Vai a»; nel pannello di un autore le idee dell'elenco sono cliccabili; nel pannello di un'idea le lune si aprono per leggere l'approfondimento, e arrivando dalla ricerca di un concetto la sua luna è già aperta. Aprendo un'idea da un collegamento o dalla ricerca, la vista si avvicina al pianeta e le orbite rallentano finché l'idea resta aperta.
 - **Ricerca globale** (tasto `/` oppure `Ctrl+K`): ignora gli accenti e cerca in autori, idee, concetti, opere, influenze, ponti e legami.
 - **Legenda** riducibile, pulsanti Pausa e Centra.
 - **Smartphone** (larghezza fino a 700 px): il pannello sale dal basso, si espande toccando la maniglia e si trascina con il dito (giù per chiuderlo, su per espanderlo); la ricerca occupa tutta la larghezza; si trascina con un dito e si fa lo zoom pizzicando con due. I legami di un'idea si accendono toccandola.
