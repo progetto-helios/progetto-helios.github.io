@@ -224,7 +224,7 @@
   <div><svg><line x1="1" y1="5" x2="34" y2="5" stroke="#7fc8ff" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></svg>affinità</div>
   <div><svg><line x1="0" y1="5" x2="34" y2="5" stroke="#ff7a7a" stroke-width="2" stroke-dasharray="9 6"/></svg>contrasto</div>
   <div><svg><circle cx="17" cy="5" r="4" fill="none" stroke="rgba(236,230,214,.6)" stroke-dasharray="2 2"/></svg>idea in dialogo con altri</div>
-  <div class="ver">versione 9 · 22/12/2026</div>
+  <div class="ver">versione 10 · 22/12/2026</div>
 </div>
 
 <aside id="panel">
@@ -245,7 +245,7 @@ const DATA = {
       nome: "Julius Evola",
       anni: "1898 – 1974",
       colore: "#f3c96b",
-      bio: "Filosofo, esoterista e pittore romano. Dopo una giovinezza dadaista elabora un «idealismo magico» centrato sull'Io come potenza, poi approda alla dottrina della Tradizione sotto l'influsso di René Guénon. La sua opera è una critica radicale del mondo moderno in nome di un ordine gerarchico e sacrale.",
+      bio: "Filosofo, esoterista e pittore romano. Dopo una giovinezza dadaista elabora un «idealismo magico» centrato sull'Io come potenza, poi approda alla dottrina della Tradizione sotto l'influsso di René Guénon. La sua opera è una critica radicale del mondo moderno in nome di un ordine gerarchico e sacrale. Il 21 gennaio 1945, a Vienna, è ferito durante un bombardamento e resta paralizzato alle gambe per il resto della vita.",
       nota: "Figura controversa: fiancheggiò il fascismo da posizioni «di destra» critiche, scrisse di dottrina della razza durante la campagna razziale e nel dopoguerra divenne riferimento della destra radicale.",
       opere: [
         ["Arte astratta", 1920], ["Teoria dell'individuo assoluto", 1927],
@@ -321,7 +321,8 @@ const DATA = {
           lune: [
             { nome: "Guerra santa", desc: "La «piccola» guerra esterna come specchio della «grande» guerra interiore.", testo: "Nell'Islam un detto attribuito al Profeta distingue la piccola guerra, combattuta con le armi, dalla grande, combattuta contro sé stessi. Evola estende l'idea ad altre tradizioni: la battaglia esterna vale solo se è occasione per vincere paura, istinto e attaccamento alla vita. Senza questo, resta semplice violenza." },
             { nome: "Ascesi", desc: "Disciplina del sé, non mortificazione.", testo: "Evola riporta la parola al suo senso greco di esercizio. Non si tratta di punire il corpo o di espiare una colpa, ma di acquistare padronanza di sé. Ne «La dottrina del risveglio» (1943) presenta il buddhismo delle origini proprio così: un metodo lucido, senza dogmi né sentimentalismo." },
-            { nome: "Bhagavad Gītā", desc: "L'agire senza attaccamento al frutto.", testo: "Nel poema indiano il guerriero Arjuna esita a combattere contro i propri parenti. Kṛṣṇa gli insegna a compiere il suo dovere senza cercare vantaggi e senza temere le conseguenze. Evola ne fa il modello dell'azione pura: conta come si agisce, non che cosa si ottiene." }
+            { nome: "Bhagavad Gītā", desc: "L'agire senza attaccamento al frutto.", testo: "Nel poema indiano il guerriero Arjuna esita a combattere contro i propri parenti. Kṛṣṇa gli insegna a compiere il suo dovere senza cercare vantaggi e senza temere le conseguenze. Evola ne fa il modello dell'azione pura: conta come si agisce, non che cosa si ottiene." },
+            { nome: "Vienna 1945", desc: "Il pericolo cercato come domanda al destino.", testo: "Durante la guerra Evola si dà la regola di non evitare i pericoli, per interrogare in silenzio la sorte. Il 21 gennaio 1945 esce sotto le bombe e resta paralizzato. In una lettera parla di una risposta enigmatica alla sua domanda; nell'autobiografia, di un ostacolo solo fisico. Per alcuni è coerenza, per altri un rischio inutile." }
           ]
         },
         {
@@ -3596,7 +3597,14 @@ const DATA = {
     { da: "pound/Traduzione creativa", a: "heidegger/Linguaggio e poesia", tipo: "affine",
       nota: "Tradurre gli antichi come atto di pensiero e di poesia, non come semplice resa letterale." },
     { da: "pound/Pisa e St. Elizabeths", a: "brasillach/Processo e fucilazione", tipo: "affine",
-      nota: "Due scrittori processati dopo il 1945 per la loro propaganda: Brasillach fucilato, Pound internato." }
+      nota: "Due scrittori processati dopo il 1945 per la loro propaganda: Brasillach fucilato, Pound internato." },
+
+    { da: "spengler/Pessimismo eroico", a: "evola/Via dell'azione", tipo: "affine",
+      nota: "Restare in piedi davanti alla distruzione. Il soldato di Spengler obbedisce a un dovere; Evola, a Vienna nel 1945, mette alla prova il proprio destino." },
+    { da: "nietzsche/Eterno ritorno", a: "evola/Via dell'azione", tipo: "affine",
+      nota: "Il destino va voluto, non subito: un tema vicino all'amor fati. Nietzsche però afferma la vita per sé stessa, Evola cerca un punto che la trascenda." },
+    { da: "junger/L'Anarca", a: "evola/Cavalcare la tigre", tipo: "affine",
+      nota: "Vivere nella società senza appartenerle e senza volerla abbattere. L'Anarca però basta a sé stesso; l'uomo differenziato si regge su qualcosa che lo trascende." }
   ]
 };
 const TIPI = {
