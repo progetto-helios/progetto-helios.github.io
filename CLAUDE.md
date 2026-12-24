@@ -28,10 +28,24 @@ L'utente scrive solo il nome; tutto il resto lo prepara Claude, nell'oggetto `DA
 3. **`DATA.concetti`**: i legami tra idee di autori diversi, `{ da: "id/Nome idea", a: "id/Nome idea", tipo, nota }`.
    - I tipi sono `eredita` (da → a), `affine` e `contrasto`.
    - Il nome dell'idea deve coincidere esattamente con quello scritto in `idee`; se non coincide, nella console compare un avviso.
-4. Verificare nel browser che la console non mostri errori, poi riassumere in italiano.
+4. **`DATA.argomenti`**: aggiungere la voce del nuovo autore in **ogni** argomento (se manca, la console avvisa) e, se servono, i suoi `legami` sul tema.
+5. Verificare nel browser che la console non mostri errori, poi riassumere in italiano.
+
+## Come si aggiunge un argomento
+
+Gli argomenti stanno in `DATA.argomenti`; la schermata si disegna da sola e, con due o più argomenti, compare il selettore. Meglio pochi e ben scelti (6–8 al massimo).
+
+- `id`, `nome`, `colore`, `domanda`, `desc`.
+- `posizioni`: circa 5 atteggiamenti possibili verso il tema, dal più vicino al più distante, `{ id, nome, colore, desc }`.
+- `voci`: una per ogni autore della mappa, `{ autore, posizione, peso, idea, sintesi, testo, opere }`.
+  - `peso`: 3 centrale, 2 presente, 1 marginale, 0 nessuna posizione diretta (senza `posizione`). Non attribuire a un autore un pensiero che non ha: in quel caso usare 0.
+  - `idea`: nome esatto dell'idea più vicina nella mappa.
+  - `testo`: 40–60 parole, con le stesse regole del `testo` delle lune.
+- `legami`: `{ da, a, tipo, nota }` tra autori, con gli stessi tipi di `DATA.concetti`.
 
 ## Funzioni della pagina
 
+- **Schermata Argomenti** (selettore Autori | Argomenti): l'argomento è il sole, ogni posizione è un'orbita (nell'ordine scritto in `posizioni`: la prima è la più vicina, cioè la più favorevole) e gli autori sono pianeti che girano tutti alla stessa velocità, con angoli calcolati per non sovrapporre i nomi. La grandezza dice quanto il tema conta per l'autore. Passando su un autore si accendono i suoi legami; il clic apre la sua voce. Sotto i 900 px diventa un elenco.
 - **Disposizione automatica a forze**: i ponti e i legami avvicinano gli autori, gli autori più collegati vanno verso il centro. Ogni nuovo autore può riorganizzare la mappa.
 - **Ponti tra autori**: curvatura e posizione delle etichette sono calcolate in automatico.
 - **Legami tra idee**: passando il mouse su un'idea si accendono i suoi legami verso gli altri autori e le idee non collegate si attenuano.

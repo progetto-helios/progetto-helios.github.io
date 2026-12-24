@@ -8,6 +8,7 @@ Tutto sta in un unico file, `helios.html`: si apre con un doppio clic, senza ins
 
 - **Clic su un sole**: scheda dell'autore, con idee, opere e legami.
 - **Clic su un pianeta**: scheda dell'idea; si accendono i legami con le idee di altri autori.
+- **Argomenti** (in alto): un tema al centro, per ora la tecnica, e gli autori intorno secondo la loro posizione.
 - **Ricerca**: tasto `/` oppure `Ctrl+K`.
 
 ## Nota sui contenuti

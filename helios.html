@@ -179,6 +179,63 @@
     .hov{display:none}
     .tap{display:inline}
   }
+  /* schermata Argomenti */
+  .views{position:fixed;top:52px;left:26px;z-index:21;display:flex;border:1px solid var(--line);border-radius:18px;
+    background:var(--panel);backdrop-filter:blur(8px);overflow:hidden}
+  .views button{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:6px 15px;cursor:pointer}
+  .views button:hover{color:var(--ink)}
+  .views button[aria-pressed="true"]{background:rgba(243,201,107,.16);color:var(--gold)}
+  .views button:focus-visible,.topic-pick button:focus-visible,.voce-card:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+  #topic{display:none;position:fixed;inset:0;overflow:hidden;transition:right .45s cubic-bezier(.2,.8,.2,1)}
+  body.topics #topic{display:block}
+  body.topics #sky,body.topics #reset,body.topics #legend,body:not(.topics) #legend-topic{display:none}
+  body.topics.panel-open #topic{right:370px}
+  body.topics.panel-open #legend-topic{display:none}
+  .topic-pick{position:fixed;top:96px;left:26px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:5}
+  .topic-pick button{background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;font-size:14px;padding:4px 12px;cursor:pointer}
+  .topic-pick button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+  #topic-map{position:absolute;top:64px;left:0;width:100%;height:calc(100% - 72px);cursor:default}
+  #topic-list{display:none}
+  .t-ring{fill:none;opacity:.28}
+  .t-ring.far{stroke-dasharray:2 7}
+  .t-sector{font-size:16px;font-style:italic;cursor:pointer;letter-spacing:.05em;opacity:.85;transition:opacity .4s}
+  .t-sector.coperto{opacity:.1}
+  .t-sun{cursor:pointer}
+  .voce{cursor:pointer;transition:opacity .25s;outline:none}
+  .voce text{fill:var(--ink);font-size:17px;text-anchor:middle;paint-order:stroke;stroke:#05060c;stroke-width:5px;stroke-linejoin:round}
+  .voce.p0{opacity:.55}
+  .voce .halo{opacity:.14}
+  .voce.sel .halo,.voce:focus-visible .halo{opacity:.4}
+  .t-rel{fill:none;stroke-width:1.7;opacity:.2;transition:opacity .25s;pointer-events:none}
+  .t-rel.affine{stroke-dasharray:1 6;stroke-linecap:round;stroke-width:2.6}
+  .t-rel.contrasto{stroke-dasharray:8 6}
+  #topic-map.focus .t-rel{opacity:.05}
+  #topic-map.focus .t-rel.on{opacity:.95}
+  #topic-map.focus .voce:not(.on){opacity:.22}
+  #topic-map.focus .voce.on{opacity:1}
+  @media (max-width:900px){
+    #topic-map,body.topics .controls{display:none}
+    #topic-list{display:block;position:absolute;inset:104px 0 0;overflow-y:auto;padding:4px 16px 70px;box-sizing:border-box}
+    #topic-list h2{font-weight:400;font-size:26px;margin:6px 0 2px;color:var(--gold)}
+    #topic-list .lead{margin:0 0 10px;font-size:16px;color:#d6d0c0}
+    #topic-list h3{font-weight:400;font-size:20px;font-style:italic;margin:24px 0 0}
+    #topic-list .hd{font-size:14px;color:var(--muted);margin:2px 0 6px}
+    .voce-card{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
+      color:var(--ink);font:inherit;padding:10px 0;cursor:pointer}
+    .voce-card b{font-weight:600;font-size:16.5px}
+    .voce-card .pw{float:right;font-size:12.5px;color:var(--muted);font-style:italic;margin-top:3px}
+    .voce-card span.s{display:block;font-size:15px;color:#bdb7a7;margin-top:2px}
+    .topic-pick{position:static;flex-direction:row;flex-wrap:wrap;margin:100px 16px -90px}
+  }
+  @media (max-width:700px){
+    .views{top:6px;left:auto;right:12px}
+    .views button{padding:6px 12px;font-size:13px}
+    .search,body.panel-open .search{top:44px}
+    body.topics.panel-open #topic{right:0}
+    #topic-list{top:92px}
+    #legend-topic{display:none}
+    body.topics.panel-open #topic-list{padding-bottom:62vh}
+  }
 </style>
 </head>
 <body>
@@ -224,7 +281,31 @@
   <div><svg><line x1="1" y1="5" x2="34" y2="5" stroke="#7fc8ff" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></svg>affinità</div>
   <div><svg><line x1="0" y1="5" x2="34" y2="5" stroke="#ff7a7a" stroke-width="2" stroke-dasharray="9 6"/></svg>contrasto</div>
   <div><svg><circle cx="17" cy="5" r="4" fill="none" stroke="rgba(236,230,214,.6)" stroke-dasharray="2 2"/></svg>idea in dialogo con altri</div>
-  <div class="ver">versione 10 · 22/12/2026</div>
+  <div class="ver">versione 11 · 24/12/2026</div>
+</div>
+
+<nav class="views" aria-label="Schermata">
+  <button data-view="autori" aria-pressed="true">Autori</button>
+  <button data-view="argomenti" aria-pressed="false">Argomenti</button>
+</nav>
+
+<div id="topic">
+  <div class="topic-pick" id="topic-pick"></div>
+  <svg id="topic-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 880"></svg>
+  <div id="topic-list"></div>
+</div>
+
+<div class="legend" id="legend-topic" title="Clicca per ridurre o aprire">
+  <div class="head">Legenda</div>
+  <div class="t">Orbite · dalla più vicina</div>
+  <div id="t-orbite"></div>
+  <div class="t">Pianeti</div>
+  <div>più grande: tema più importante per l'autore</div>
+  <div class="t">Legami sul tema</div>
+  <div><svg><line x1="0" y1="5" x2="28" y2="5" stroke="#f3c96b" stroke-width="2"/></svg>eredità</div>
+  <div><svg><line x1="1" y1="5" x2="34" y2="5" stroke="#7fc8ff" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></svg>affinità</div>
+  <div><svg><line x1="0" y1="5" x2="34" y2="5" stroke="#ff7a7a" stroke-width="2" stroke-dasharray="9 6"/></svg>contrasto</div>
+  <div class="ver"></div>
 </div>
 
 <aside id="panel">
@@ -239,6 +320,151 @@
    a DATA.pensatori con la stessa struttura (x, y = posizione del sole).
    ===================================================================== */
 const DATA = {
+
+  /* ARGOMENTI — la schermata «Argomenti» mette tutti gli autori in relazione su un tema.
+     Ogni autore ha una voce: peso 3 = tema centrale, 2 = presente, 1 = marginale,
+     0 = nessuna posizione diretta (in quel caso «posizione» non serve). */
+  argomenti: [
+    {
+      id: "tecnica", nome: "Tecnica", colore: "#ffb84d",
+      domanda: "Che posto dare alla tecnica?",
+      desc: "Macchine, industria, comunicazioni e apparati hanno cambiato il modo di lavorare, combattere e pensare. Per alcuni autori la tecnica è un semplice mezzo, per altri è la forza che dà forma all'epoca. Ogni orbita è una posizione: più è vicina al sole, più la tecnica è accolta; più è lontana, più è guardata con distacco o rifiutata. È una semplificazione, utile per orientarsi, e diversi autori hanno cambiato idea nel tempo.",
+      posizioni: [
+        { id: "servirsene", nome: "Servirsene", colore: "#f3c96b", desc: "È una forza da usare: conta chi la guida e per quale scopo." },
+        { id: "reggerla", nome: "Affrontarla come destino", colore: "#c9a0e8", desc: "Non si può evitare: si tratta di starle di fronte con fermezza." },
+        { id: "interrogarla", nome: "Interrogarla", colore: "#7fc8ff", desc: "Prima di giudicarla bisogna capire che cosa è e che cosa nasconde." },
+        { id: "limitarla", nome: "Limitarla", colore: "#9fd49a", desc: "È legittima se resta dentro una misura e serve un fine più alto." },
+        { id: "denunciarla", nome: "Denunciarla", colore: "#ff9a8a", desc: "La tecnica moderna degrada l'uomo o segnala una decadenza." }
+      ],
+      voci: [
+        { autore: "guenon", posizione: "denunciarla", peso: 2, idea: "Crisi del mondo moderno",
+          sintesi: "Il frutto di una scienza che ha dimenticato i princìpi.",
+          testo: "Per Guénon le scienze antiche collegavano ogni cosa a un ordine superiore. Quella moderna studia solo ciò che si misura, e perciò produce soprattutto applicazioni pratiche. Le macchine moltiplicano i bisogni invece di soddisfarli e trasformano l'artigiano in un esecutore. I critici obiettano che trascura i benefici concreti, per esempio nella medicina.",
+          opere: [["La crisi del mondo moderno", 1927], ["Il regno della quantità e i segni dei tempi", 1945]] },
+        { autore: "drieu", posizione: "denunciarla", peso: 2, idea: "Generazione del fuoco",
+          sintesi: "La macchina annulla il coraggio e indebolisce i corpi.",
+          testo: "Drieu combatte nella Prima guerra mondiale e ne ricava una delusione: l'artiglieria uccide da lontano, senza che il valore del singolo conti. Lo stesso accade in pace, dove la vita meccanica e cittadina rende i corpi fiacchi. Cerca un rimedio nello sport e nella disciplina fisica, e poi, con esiti rovinosi, nel fascismo.",
+          opere: [["Mesure de la France", 1922], ["La commedia di Charleroi", 1934]] },
+        { autore: "bardeche", posizione: "denunciarla", peso: 1, idea: "Sparta e i sudisti",
+          sintesi: "La società industriale produce consumatori, non uomini liberi.",
+          testo: "Bardèche non ha una teoria della tecnica. Critica però la società dei consumi, in cui il benessere e la produzione diventano lo scopo della vita. Le oppone due modelli idealizzati: la disciplina di Sparta e il mondo rurale del Sud americano. Il secondo richiamo lascia in ombra la schiavitù su cui quel mondo si reggeva.",
+          opere: [["Sparte et les sudistes", 1969]] },
+
+        { autore: "platone", posizione: "limitarla", peso: 2, idea: "Città giusta",
+          sintesi: "Un vero sapere, che però non conosce da solo il proprio fine.",
+          testo: "In greco «techne» indica il mestiere di chi sa ciò che fa e sa spiegarlo, come il medico. Platone la stima, ma nota che saper fare una cosa non dice se sia bene farla: serve una conoscenza più alta. Nel «Fedro» un mito mette in guardia dalla scrittura, invenzione che può indebolire la memoria. Non pensa ovviamente alle macchine moderne.",
+          opere: [["Gorgia", "IV sec. a.C."], ["Fedro", "IV sec. a.C."]] },
+        { autore: "debenoist", posizione: "limitarla", peso: 2, idea: "Decrescita e comunità",
+          sintesi: "Il problema è l'illimitato: crescere sempre, senza chiedersi perché.",
+          testo: "De Benoist riprende da Heidegger l'idea che la tecnica moderna riduca il mondo a riserva da sfruttare, e la unisce all'ecologia: su un pianeta finito la crescita non può essere infinita. Propone economie più locali e un senso del limite. È un approdo maturo: la Nouvelle Droite degli inizi guardava alla scienza con più favore.",
+          opere: [["Demain, la décroissance!", 2007]] },
+        { autore: "venner", posizione: "limitarla", peso: 1, idea: "Caccia e natura",
+          sintesi: "Contro la dismisura, ritrovare il rapporto con la natura.",
+          testo: "Storico delle armi, Venner conosce bene gli oggetti tecnici e non li disprezza. Critica invece la pretesa moderna di non avere limiti, che vede all'opera nello sfruttamento della natura. La caccia e il bosco sono per lui una scuola di misura. È un tema sparso nei suoi libri più che una dottrina, e deve molto a Jünger.",
+          opere: [["Dictionnaire amoureux de la chasse", 2000]] },
+
+        { autore: "faye", posizione: "servirsene", peso: 3, idea: "Archeofuturismo",
+          sintesi: "Tecnologia avanzatissima al servizio di valori arcaici.",
+          testo: "Faye rifiuta la nostalgia: chi vuole un ordine antico deve usare genetica, energia e spazio con audacia. Immagina però che le tecniche più avanzate spettino a una minoranza, mentre gli altri tornano a una vita rurale. La disuguaglianza è voluta, non un effetto indesiderato: è il punto più criticato della sua proposta, insieme all'impianto etnico.",
+          opere: [["L'Archéofuturisme", 1998]] },
+        { autore: "pound", posizione: "servirsene", peso: 2, idea: "Credito sociale",
+          sintesi: "Le macchine sono un bene comune, il denaro ne ruba i frutti.",
+          testo: "Pound ammira la bellezza di una macchina ben fatta, in cui ogni parte ha una funzione. Dall'economista C. H. Douglas prende l'idea che il progresso tecnico sia un'eredità di tutti: dovrebbe ridurre la fatica e distribuire ricchezza. Se non accade, la colpa è del credito e dell'usura. Questa critica scivola nei suoi scritti in un antisemitismo esplicito.",
+          opere: [["ABC of Economics", 1933]] },
+        { autore: "wagner", posizione: "servirsene", peso: 2, idea: "Arte e rivoluzione",
+          sintesi: "L'industria svuota il lavoro, ma le macchine potrebbero liberarlo.",
+          testo: "Nel 1849 Wagner descrive operai consumati da un lavoro senza gioia. Spera però che un giorno siano le macchine a faticare, lasciando agli uomini il tempo per l'arte. A teatro è un innovatore: a Bayreuth nasconde l'orchestra e cura effetti scenici molto avanzati. Nell'«Anello» le officine dei Nibelunghi evocano invece una fabbrica di schiavi.",
+          opere: [["L'arte e la rivoluzione", 1849], ["L'oro del Reno", 1869]] },
+        { autore: "mussolini", posizione: "servirsene", peso: 2, idea: "Mito e azione",
+          sintesi: "Strumento di potenza e di consenso.",
+          testo: "Mussolini non elabora una filosofia della tecnica, ma ne fa grande uso: aviazione, radio, cinegiornali, bonifiche. Le macchine mostrano un'Italia giovane e forte, secondo un gusto vicino al futurismo. Intanto la propaganda esalta la vita dei campi, e le due immagini convivono senza accordarsi. La potenza tecnica serve anche alla guerra, compresi i gas usati in Etiopia.",
+          opere: [] },
+        { autore: "locchi", posizione: "servirsene", peso: 1, idea: "Sovrumanismo",
+          sintesi: "L'uomo è un progetto aperto: i mezzi dipendono dal fine.",
+          testo: "Locchi non dedica alla tecnica un'opera specifica. Nel saggio sull'America critica la fiducia che ogni problema abbia una soluzione tecnica. Ma la sua idea di un uomo non fissato una volta per tutte, capace di darsi nuovi scopi, non porta a rifiutarla: su questa base l'allievo Faye costruirà una posizione molto più entusiasta.",
+          opere: [["Il male americano", 1975]] },
+        { autore: "brasillach", posizione: "servirsene", peso: 1, idea: "Cinema",
+          sintesi: "Il cinema: una tecnica che diventa arte.",
+          testo: "Brasillach non riflette sulla tecnica in generale, ma la incontra al cinema. Con Bardèche scrive nel 1935 una delle prime storie del cinema, in cui un apparecchio meccanico dà vita a un'arte nuova. Resta colpito anche dalle grandi adunate dei regimi, vere messe in scena moderne, e ne subisce il fascino senza il necessario distacco.",
+          opere: [["Histoire du cinéma", 1935]] },
+        { autore: "degrelle", posizione: "servirsene", peso: 1, idea: "Christus Rex",
+          sintesi: "La propaganda moderna, senza una teoria.",
+          testo: "Il rapporto di Degrelle con la tecnica è soltanto pratico. Giornalista ed editore, capisce presto la forza di manifesti, opuscoli a grande tiratura e comizi affollati, e su questi costruisce il successo elettorale di Rex nel 1936. Non lascia però una riflessione propria sull'argomento: collocarlo qui descrive un uso, non un pensiero.",
+          opere: [] },
+
+        { autore: "spengler", posizione: "reggerla", peso: 3, idea: "L'uomo e la tecnica",
+          sintesi: "Una tattica di vita che diventa tragedia.",
+          testo: "Per Spengler la tecnica non nasce con le macchine: è il modo in cui ogni vivente lotta. L'Occidente «faustiano», spinto verso l'infinito, l'ha portata all'estremo, fino a farsi dominare da ciò che ha creato. La fine è segnata: resta il dovere di non abbandonare il proprio posto. Gli si rimproverano il fatalismo e il linguaggio razziale.",
+          opere: [["L'uomo e la tecnica", 1931]] },
+        { autore: "evola", posizione: "reggerla", peso: 2, idea: "Cavalcare la tigre",
+          sintesi: "Un mondo senz'anima, che può diventare una prova interiore.",
+          testo: "Evola considera la civiltà delle macchine un segno di decadenza, come Guénon. Nel dopoguerra aggiunge però un'idea diversa: poiché non si può fermarla, chi è interiormente saldo può usarla come esercizio. La freddezza e la precisione del mondo tecnico insegnano a non dipendere dalle emozioni. È una via per pochi, non un programma per la società.",
+          opere: [["L'«Operaio» nel pensiero di Ernst Jünger", 1960], ["Cavalcare la tigre", 1961]] },
+        { autore: "junger", posizione: "reggerla", peso: 3, idea: "L'Operaio",
+          sintesi: "Dall'adesione al mondo delle macchine alla difesa della libertà.",
+          testo: "Nel 1932 Jünger vede nella tecnica la forza con cui un nuovo tipo umano, l'Operaio, trasforma la terra: va accettata fino in fondo. Dopo la guerra cambia accento. Chi si affida del tutto agli apparati perde la libertà, e deve ritrovare in sé un «bosco» da cui resistere. È l'autore della mappa che più modifica la propria posizione.",
+          opere: [["La mobilitazione totale", 1930], ["L'Operaio", 1932], ["Trattato del ribelle", 1951], ["Le api di vetro", 1957]] },
+
+        { autore: "heidegger", posizione: "interrogarla", peso: 3, idea: "La questione della tecnica",
+          sintesi: "Non uno strumento, ma un modo in cui il mondo ci appare.",
+          testo: "Per Heidegger la tecnica moderna fa apparire ogni cosa come risorsa pronta all'uso: il fiume è energia, il bosco è legname, l'uomo è personale. Chiama questo assetto «Gestell», impianto. Il rimedio non è rinunciare agli apparecchi, ma non lasciarsene definire. Lo si critica perché tratta allo stesso modo tecniche molto diverse e resta vago su che cosa fare.",
+          opere: [["La questione della tecnica", 1953], ["L'abbandono", 1959]] },
+        { autore: "nietzsche", posizione: "interrogarla", peso: 2, idea: "Volontà di potenza",
+          sintesi: "La macchina disciplina, ma rende anonimi.",
+          testo: "Nietzsche ne parla in osservazioni sparse. La macchina insegna a molti uomini a lavorare insieme, ma usa solo una piccola parte di ciascuno e lascia noia. Nella «Genealogia della morale» il dominio moderno sulla natura gli appare come una dismisura. Saranno Jünger e Heidegger, più tardi, a collegare la volontà di potenza all'età della tecnica.",
+          opere: [["Il viandante e la sua ombra", 1880], ["Genealogia della morale", 1887]] },
+        { autore: "schmitt", posizione: "interrogarla", peso: 3, idea: "Critica del liberalismo",
+          sintesi: "Sembra neutrale, ma serve chiunque se ne impadronisca.",
+          testo: "Secondo Schmitt l'Europa moderna ha cercato un terreno su cui smettere di combattere: prima la teologia, poi altri ambiti, infine la tecnica. Ma un'arma o una radio funzionano per qualsiasi padrone. La tecnica quindi non porta la pace: rende solo più urgente chiedersi chi decide. La tesi risale a una conferenza del 1929.",
+          opere: [["L'epoca delle neutralizzazioni e delle spoliticizzazioni", 1929], ["Il nomos della terra", 1950]] },
+
+        { autore: "raspail", peso: 0, idea: "Viaggi e popoli scomparsi",
+          sintesi: "La malinconia per i popoli che la modernità cancella.",
+          testo: "Raspail è un viaggiatore e un romanziere, non un teorico della tecnica. Il tema affiora quando racconta popoli scomparsi al contatto con il mondo moderno, come gli Alacaluf della Terra del Fuoco. Il suo interesse va però alla fine di quelle culture, non alle macchine in sé.",
+          opere: [["Qui se souvient des hommes…", 1986]] },
+        { autore: "codreanu", peso: 0, idea: "Mondo contadino",
+          sintesi: "Il villaggio contro la città, più che contro la macchina.",
+          testo: "Codreanu esalta il lavoro manuale e il mondo contadino, e vede la città come luogo di corruzione. Non discute però la tecnica come problema. La sua critica della modernità è inoltre inseparabile dall'antisemitismo, che attribuisce agli ebrei i mali della società romena.",
+          opere: [] },
+        { autore: "gentile", peso: 0, idea: "Atto puro",
+          sintesi: "Un momento dello spirito, non un problema a sé.",
+          testo: "Per Gentile la realtà è pensiero in atto, e la tecnica ne è solo un aspetto parziale: non le dedica una riflessione autonoma. Nell'ultimo libro parla però di «umanesimo del lavoro»: anche chi trasforma la materia, e non solo chi studia, realizza la propria umanità.",
+          opere: [["Genesi e struttura della società", 1946]] },
+        { autore: "eraclito", peso: 0, idea: "Armonia nascosta",
+          sintesi: "Nessuna dottrina, ma una fonte per Heidegger.",
+          testo: "Nei frammenti di Eraclito non c'è una riflessione sulla tecnica. Vi si trova però l'idea che la natura ami nascondersi. Heidegger la riprende per contrapporre due atteggiamenti: lasciare che le cose si mostrino da sé, oppure costringerle a rendersi disponibili.",
+          opere: [] },
+        { autore: "maurras", peso: 0, idea: "Empirismo organizzatore",
+          sintesi: "Il pericolo è il denaro, non la macchina.",
+          testo: "Maurras si occupa di istituzioni, e la tecnica resta sullo sfondo. Il punto più vicino è un saggio del 1905: nella società moderna gli scrittori dipendono dalla stampa e quindi da chi la finanzia. Ciò che teme è il potere del denaro sulle idee, non lo strumento.",
+          opere: [["L'avvenire dell'intelligenza", 1905]] },
+        { autore: "primoderivera", peso: 0, idea: "Nazionalsindacalismo",
+          sintesi: "Conta la condizione di chi lavora, non la macchina.",
+          testo: "José Antonio parla spesso di operai, terra e grande industria, ma il suo bersaglio è il capitalismo, che a suo giudizio stacca l'uomo dal proprio lavoro. La soluzione che propone è sindacale e politica. Sulla tecnica in quanto tale non lascia una posizione definita.",
+          opere: [] }
+      ],
+      legami: [
+        { da: "spengler", a: "junger", tipo: "affine", nota: "A un anno di distanza entrambi vedono nella tecnica il destino dell'epoca: una tragedia per Spengler, la nascita di un nuovo ordine per il Jünger del 1932." },
+        { da: "junger", a: "heidegger", tipo: "eredita", nota: "Heidegger studia «L'Operaio» con gli allievi: il mondo mobilitato di Jünger prepara l'idea di «impianto»." },
+        { da: "spengler", a: "heidegger", tipo: "contrasto", nota: "Per Spengler la tecnica è lotta per la vita; per Heidegger pensarla così significa non vederne l'essenza." },
+        { da: "schmitt", a: "heidegger", tipo: "affine", nota: "Entrambi negano che la tecnica sia neutrale: Schmitt perché serve a chi comanda, Heidegger perché decide in anticipo come vediamo le cose." },
+        { da: "schmitt", a: "junger", tipo: "affine", nota: "Descrivono lo stesso mondo tecnicizzato: Schmitt chiede chi lo guiderà, Jünger quale tipo umano ne nascerà." },
+        { da: "nietzsche", a: "junger", tipo: "eredita", nota: "La volontà di potenza diventa, nell'«Operaio», una forza che si esprime attraverso le macchine." },
+        { da: "guenon", a: "evola", tipo: "eredita", nota: "Evola riceve da Guénon la critica della civiltà quantitativa, ma vi aggiunge l'idea di attraversarla invece di starne fuori." },
+        { da: "junger", a: "evola", tipo: "eredita", nota: "Evola dedica un libro all'«Operaio»: ne apprezza lo stile impersonale, ma gli rimprovera di non avere un riferimento trascendente." },
+        { da: "guenon", a: "faye", tipo: "contrasto", nota: "Le due posizioni più lontane: per Guénon la tecnica moderna è il segno della caduta, per Faye è il mezzo della rinascita." },
+        { da: "debenoist", a: "faye", tipo: "contrasto", nota: "Compagni nel GRECE, poi divisi: il primo cerca un limite alla crescita, il secondo rilancia la tecnoscienza." },
+        { da: "heidegger", a: "debenoist", tipo: "eredita", nota: "La critica del mondo ridotto a risorsa diventa, in de Benoist, critica ecologica della crescita." },
+        { da: "junger", a: "faye", tipo: "eredita", nota: "Faye riprende l'alleanza tra tecnica e ordine del primo Jünger, non i dubbi del secondo." },
+        { da: "locchi", a: "faye", tipo: "eredita", nota: "Se il passato può tornare in forme nuove, arcaico e futuro non si escludono: è la premessa dell'archeofuturismo." },
+        { da: "platone", a: "heidegger", tipo: "eredita", nota: "Heidegger torna alla «techne» greca, che univa mestiere e arte, ma vede proprio in Platone l'inizio della metafisica che porta alla tecnica moderna." },
+        { da: "drieu", a: "junger", tipo: "contrasto", nota: "Due reduci davanti alla stessa guerra di macchine: Drieu la maledice, Jünger vi vede formarsi un uomo nuovo." },
+        { da: "wagner", a: "pound", tipo: "affine", nota: "Le macchine potrebbero liberare gli uomini dalla fatica, se il guadagno di pochi non lo impedisse." },
+        { da: "junger", a: "venner", tipo: "eredita", nota: "Venner, che a Jünger dedica un libro, ne riprende il bosco come luogo di libertà e di misura." }
+      ]
+    }
+  ],
+
   pensatori: [
     {
       id: "evola",
@@ -3896,6 +4122,7 @@ function frame(now) {
   const target = paused ? 0 : (hovering > 0 || selBody ? .06 : 1);   // rallenta anche con un'idea aperta
   timeScale += (target - timeScale) * Math.min(1, dt * 5);
   clock += dt;
+  if (inTopics()) { moveTopic(dt); return requestAnimationFrame(frame); }   // la mappa degli autori è nascosta: resta ferma
   for (const b of bodies) {
     if (b.pulse) { b.pulse.setAttribute("r", b.base + Math.sin(clock * 1.4) * 6); continue; }
     b.angle += b.speed * dt * timeScale;
@@ -3932,7 +4159,7 @@ function select(g, orbitEl) {
 }
 const tag = tipo => `<span class="tag" style="color:${TIPI[tipo].colore}">${TIPI[tipo].nome}</span>`;
 function open(html) { panelBody.innerHTML = html; panel.classList.add("open"); document.body.classList.add("panel-open"); panel.scrollTop = 0; }
-function closePanel() { panel.classList.remove("open", "full"); document.body.classList.remove("panel-open"); select(null); }
+function closePanel() { voceSel = null; focusVoce(null); panel.classList.remove("open", "full"); document.body.classList.remove("panel-open"); select(null); }
 
 function showThinker(p) {
   select(null);
@@ -3942,6 +4169,7 @@ function showThinker(p) {
     <h3>Costellazione delle idee</h3>
     <ul>${p.idee.map(i => `<li class="moon idea-link" data-idea="${esc(p.id + "/" + i.nome)}" title="Apri l'idea"><b style="color:${i.colore}">●</b> ${esc(i.nome)}<span class="arr">→</span></li>`).join("")}</ul>
     ${works(p.opere)}
+    ${argomentiDi(p)}
     ${linksOf(p)}
     ${p.nota ? `<div class="note">${esc(p.nota)}</div>` : ""}`);
 }
@@ -4010,17 +4238,256 @@ function showInfluence(inf, p, g) {
       : `<div class="note">Astro lontano: in futuro può diventare un sole a sé nella mappa.</div>`}`);
 }
 panelBody.addEventListener("click", e => {
-  const d = (e.target.closest("[data-go],[data-idea]") || {}).dataset || {};
+  const d = (e.target.closest("[data-go],[data-idea],[data-voce]") || {}).dataset || {};
   if (d.go) { const t = byId(d.go); flyTo(t.x, t.y, t._R); showThinker(t); }
   if (d.idea) goIdea(ideaIdx[d.idea]);
+  if (d.voce) goVoce(d.voce);
 });
 document.getElementById("close").onclick = closePanel;
 addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
 
+/* ---------------- schermata Argomenti ----------------
+   L'argomento è il sole, ogni posizione è un'orbita e gli autori sono i pianeti:
+   la grandezza dice quanto il tema conta per loro. Sotto i 900 px diventa un elenco. */
+const topicMap = document.getElementById("topic-map"), topicList = document.getElementById("topic-list");
+const topicPick = document.getElementById("topic-pick");
+const NESSUNA = { id: "", nome: "Nessuna posizione diretta", colore: "#8f8a7a", desc: "Autori che non hanno trattato il tema: qui si indica solo il punto più vicino." };
+const PESI = ["solo indiretto", "tema marginale", "tema presente", "tema centrale"];
+let topic = null, topicNodes = {}, topicRels = [], voceSel = null;
+const inTopics = () => document.body.classList.contains("topics");
+
+(DATA.argomenti || []).forEach(t => {          // controlli sui dati
+  DATA.pensatori.forEach(p => { if (!t.voci.some(v => v.autore === p.id)) console.warn(`Argomento ${t.id}: manca la voce di`, p.id); });
+  t.voci.forEach(v => {
+    if (!byId(v.autore)) console.warn(`Argomento ${t.id}: autore sconosciuto`, v.autore);
+    if (v.idea && !ideaIdx[`${v.autore}/${v.idea}`]) console.warn(`Argomento ${t.id}: idea non trovata`, v.autore, v.idea);
+    if (v.peso && !t.posizioni.some(s => s.id === v.posizione)) console.warn(`Argomento ${t.id}: posizione sconosciuta`, v.autore, v.posizione);
+  });
+  t.legami.forEach(l => [l.da, l.a].forEach(id => { if (!t.voci.some(v => v.autore === id)) console.warn(`Argomento ${t.id}: legame con autore sconosciuto`, id); }));
+});
+const settori = t => [...t.posizioni, NESSUNA]
+  .map(s => ({ s, voci: t.voci.filter(v => byId(v.autore) && (v.peso ? v.posizione : "") === s.id) })).filter(x => x.voci.length);
+const posDi = (t, v) => v.peso ? t.posizioni.find(s => s.id === v.posizione) : NESSUNA;
+
+// nome su due righe il più possibile pari
+function dueRighe(nome) {
+  const w = nome.split(" ");
+  let best = [nome], len = Infinity;
+  for (let i = 1; i < w.length; i++) {
+    const r = [w.slice(0, i).join(" "), w.slice(i).join(" ")], m = Math.max(r[0].length, r[1].length);
+    if (m < len) { len = m; best = r; }
+  }
+  return best;
+}
+/* Disposizione: ogni posizione è un'orbita, nell'ordine scritto nei dati (la prima è la più
+   vicina al sole). Tutti girano alla stessa velocità, così gli angoli di partenza scelti
+   per non sovrapporre i nomi restano validi durante tutto il giro. */
+const TC = { x: 700, y: 432, rx: 610, ry: 372 }, P_SIZE = [7, 10, 15, 22];
+const orbPt = (f, a) => ({ x: TC.x + Math.cos(a) * TC.rx * f, y: TC.y + Math.sin(a) * TC.ry * f });
+let topicRot = 0, topicBodies = [], topicLabels = [], topicSun = null;
+function disponi(corpi) {
+  const FASI = 24, PASSI = 72, giro = Math.PI * 2;    // PASSI multiplo di FASI: bastano 72 seni e coseni
+  const X = [], Y = [];
+  for (let s = 0; s < PASSI; s++) { X.push(Math.cos(s / PASSI * giro) * TC.rx); Y.push(Math.sin(s / PASSI * giro) * TC.ry); }
+  corpi.forEach(b => { b.a = Math.round((b.i + .5 * (b.k % 2)) / b.n * PASSI) % PASSI; });
+  const costo = (b, a) => {
+    let c = 0;
+    for (const o of corpi) {
+      if (o === b) continue;
+      if (o.k === b.k) {                       // sulla stessa orbita: ben distanziati
+        const s = Math.abs(a - o.a), d = Math.min(s, PASSI - s), giusto = PASSI / b.n * .8;
+        if (d < giusto) c += (giusto - d) * 220;
+      }
+      for (let q = 0; q < FASI; q++) {         // sovrapposizione dei nomi lungo il giro
+        const r = q * PASSI / FASI, u = (a + r) % PASSI, z = (o.a + r) % PASSI;
+        const ox = b.w + o.w - Math.abs(X[u] * b.f - X[z] * o.f);
+        if (ox <= 0) continue;
+        const y1 = Y[u] * b.f, y2 = Y[z] * o.f, oy = Math.min(y1 + b.giu, y2 + o.giu) - Math.max(y1 - b.su, y2 - o.su);
+        if (oy > 0) c += ox * oy;
+      }
+    }
+    return c;
+  };
+  for (let g = 0, cambia = true; g < 8 && cambia; g++) {
+    cambia = false;
+    for (const b of corpi) {
+      let best = b.a, min = costo(b, b.a);
+      for (let a = 0; a < PASSI; a++) { const c = costo(b, a); if (c < min - 1e-6) { min = c; best = a; } }
+      if (best !== b.a) { b.a = best; cambia = true; }
+    }
+  }
+  corpi.forEach(b => { b.a *= giro / PASSI; });
+}
+function drawTopic(t) {
+  topic = t; topicNodes = {}; topicRels = []; topicBodies = []; topicLabels = [];
+  topicMap.innerHTML = "";
+  const S = settori(t), defs = el("defs", {}, topicMap);
+  const mk = el("marker", { id: "t-arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, defs);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: TIPI.eredita.colore }, mk);
+  const grad = el("radialGradient", { id: "t-sun" }, defs);
+  el("stop", { offset: "0%", "stop-color": "#fff8dc" }, grad);
+  el("stop", { offset: "55%", "stop-color": t.colore }, grad);
+  el("stop", { offset: "100%", "stop-color": t.coloreBordo || "#c0641c" }, grad);
+
+  // orbite, con il nome della posizione scritto lungo la curva
+  S.forEach((x, k) => {
+    x.f = .4 + .6 * (S.length > 1 ? k / (S.length - 1) : 0);
+    const rx = TC.rx * x.f, ry = TC.ry * x.f;
+    el("path", { id: "t-orb-" + k, class: "t-ring" + (x.s === NESSUNA ? " far" : ""), stroke: x.s.colore,
+      d: `M${TC.x - rx},${TC.y} A${rx},${ry} 0 0 1 ${TC.x + rx},${TC.y} A${rx},${ry} 0 0 1 ${TC.x - rx},${TC.y}` }, topicMap);
+    const tx = el("text", { class: "t-sector", fill: x.s.colore, dy: -5 }, topicMap);
+    const tp = el("textPath", { href: "#t-orb-" + k, startOffset: "25%", "text-anchor": "middle" }, tx);
+    tp.textContent = x.s.nome;
+    topicLabels.push({ tx, w: x.s.nome.length * 4.6, y: TC.y - ry - 10 });
+    tx.addEventListener("click", e => { e.stopPropagation(); showArgomento(t); });
+    x.voci.forEach((v, i) => {
+      const righe = dueRighe(byId(v.autore).nome), r = P_SIZE[v.peso];
+      topicBodies.push({ v, s: x.s, k, f: x.f, i, n: x.voci.length, r, righe,
+        w: Math.max(2 * r, ...righe.map(s => s.length * 8.4)) / 2 + 4, su: r + 6, giu: r + 8 + righe.length * 17 });
+    });
+  });
+  disponi(topicBodies);
+
+  // legami
+  const relG = el("g", {}, topicMap);
+  t.legami.forEach(l => {
+    const A = topicBodies.find(b => b.v.autore === l.da), B = topicBodies.find(b => b.v.autore === l.a);
+    if (!A || !B) return;
+    const path = el("path", { class: "t-rel " + l.tipo, stroke: TIPI[l.tipo].colore }, relG);
+    if (l.tipo === "eredita") path.setAttribute("marker-end", "url(#t-arrow)");
+    topicRels.push({ l, path, A, B });
+  });
+
+  // l'argomento è il sole
+  const sun = el("g", { class: "t-sun", transform: `translate(${TC.x},${TC.y})`, tabindex: 0, role: "button", "aria-label": "Argomento: " + t.nome }, topicMap);
+  topicSun = el("circle", { r: 96, fill: t.colore, opacity: .35, filter: "url(#t-corona)" }, sun);
+  el("feGaussianBlur", { stdDeviation: 20 }, el("filter", { id: "t-corona", x: "-100%", y: "-100%", width: "300%", height: "300%" }, defs));
+  el("circle", { r: 66, fill: "url(#t-sun)" }, sun);
+  el("text", { class: "sun-name", y: 6 }, sun).textContent = t.nome.toUpperCase();
+  sun.addEventListener("click", e => { e.stopPropagation(); showArgomento(t); });
+  sun.addEventListener("keydown", e => { if (e.key === "Enter") showArgomento(t); });
+
+  // gli autori sono i pianeti
+  topicBodies.forEach(b => {
+    const { v, r } = b, p = byId(v.autore);
+    const g = b.g = el("g", { class: "voce p" + v.peso, tabindex: 0, role: "button", "aria-label": `${p.nome}: ${v.sintesi}` }, topicMap);
+    el("circle", { class: "halo", r: r + 8, fill: b.s.colore }, g);
+    el("circle", { r, fill: p.colore }, g);
+    b.righe.forEach((n, i) => { el("text", { y: r + 19 + i * 17 }, g).textContent = n; });
+    topicNodes[v.autore] = g;
+    g.addEventListener("mouseenter", () => { if (mouseLike()) { topicHover = true; focusVoce(v.autore); } });
+    g.addEventListener("mouseleave", () => { topicHover = false; focusVoce(voceSel); });
+    g.addEventListener("click", e => { e.stopPropagation(); showVoce(t, v); });
+    g.addEventListener("keydown", e => { if (e.key === "Enter") showVoce(t, v); });
+  });
+  moveTopic(0);
+
+  // legenda: le orbite dalla più vicina alla più lontana
+  document.getElementById("t-orbite").innerHTML = S.map(x => `<div><b style="color:${x.s.colore}">●</b> ${esc(x.s.nome)}</div>`).join("");
+
+  // elenco per schermi piccoli
+  topicList.innerHTML = `<h2>${esc(t.nome)}</h2><p class="lead">${esc(t.domanda)}</p>
+    <button class="voce-card" data-argomento="${t.id}"><b>Di che cosa si parla →</b></button>` + S.map(x =>
+    `<h3 style="color:${x.s.colore}">${esc(x.s.nome)}</h3><div class="hd">${esc(x.s.desc)}</div>` +
+    [...x.voci].sort((m, n) => n.peso - m.peso).map(v => `<button class="voce-card" data-voce="${t.id}/${v.autore}">
+      ${v.peso ? `<i class="pw">${PESI[v.peso]}</i>` : ""}<b>${esc(byId(v.autore).nome)}</b><span class="s">${esc(v.sintesi)}</span></button>`).join("")).join("");
+  // con un solo argomento il selettore non serve
+  topicPick.innerHTML = DATA.argomenti.length < 2 ? "" : DATA.argomenti.map(o => `<button data-pick="${o.id}" aria-pressed="${o === t}">${esc(o.nome)}</button>`).join("");
+}
+// un passo di rivoluzione: si ferma con il mouse su un autore, rallenta con il pannello aperto
+let topicHover = false, topicSpeed = 1;
+function moveTopic(dt) {
+  if (!topicBodies.length) return;
+  const meta = paused || topicHover ? 0 : voceSel ? .15 : 1;
+  topicSpeed += (meta - topicSpeed) * Math.min(1, dt * 5);
+  topicRot += dt * topicSpeed * .025;
+  topicSun.setAttribute("r", 96 + Math.sin(clock * 1.4) * 6);
+  topicBodies.forEach(b => {
+    b.p = orbPt(b.f, b.a + topicRot);
+    b.g.setAttribute("transform", `translate(${b.p.x.toFixed(2)},${b.p.y.toFixed(2)})`);
+  });
+  topicLabels.forEach(L => {                   // il nome dell'orbita sfuma mentre passa un pianeta
+    const coperto = topicBodies.some(b => Math.abs(b.p.x - TC.x) < b.w + L.w && b.p.y - b.su < L.y + 8 && b.p.y + b.giu > L.y - 8);
+    if (coperto !== L.coperto) { L.coperto = coperto; L.tx.classList.toggle("coperto", coperto); }
+  });
+  topicRels.forEach(({ path, A, B }) => {      // curve piegate verso il sole
+    const q = { x: TC.x + ((A.p.x + B.p.x) / 2 - TC.x) * .75, y: TC.y + ((A.p.y + B.p.y) / 2 - TC.y) * .75 };
+    const stop = (P, s) => { const d = Math.hypot(q.x - P.x, q.y - P.y) || 1; return `${(P.x + (q.x - P.x) / d * s).toFixed(1)},${(P.y + (q.y - P.y) / d * s).toFixed(1)}`; };
+    path.setAttribute("d", `M${stop(A.p, A.r + 4)} Q${q.x.toFixed(1)},${q.y.toFixed(1)} ${stop(B.p, B.r + 6)}`);
+  });
+}
+function focusVoce(id) {
+  topicMap.classList.toggle("focus", !!id);
+  const on = new Set([id]);
+  topicRels.forEach(({ l, path }) => {
+    const hit = !!id && (l.da === id || l.a === id);
+    path.classList.toggle("on", hit);
+    if (hit) { on.add(l.da); on.add(l.a); }
+  });
+  for (const k in topicNodes) { topicNodes[k].classList.toggle("on", on.has(k)); topicNodes[k].classList.toggle("sel", k === voceSel); }
+}
+function setView(v) {
+  const t = v === "argomenti";
+  if (t === inTopics()) return;
+  document.body.classList.toggle("topics", t);
+  document.querySelectorAll(".views button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
+  if (t && !topic) drawTopic(DATA.argomenti[0]);
+}
+function openTopic(t) { setView("argomenti"); if (topic !== t) drawTopic(t); }
+const bottoneVoce = (t, v) => `<button class="go" data-voce="${t.id}/${v.autore}">${esc(byId(v.autore).nome)}</button>`;
+function showArgomento(t) {
+  openTopic(t); select(null); voceSel = null; focusVoce(null);
+  open(`<div class="kind">Argomento</div>
+    <h2><span class="swatch" style="background:${t.colore}"></span>${esc(t.nome)}</h2>
+    <p><i>${esc(t.domanda)}</i></p><p>${esc(t.desc)}</p>
+    <h3>Le posizioni</h3>
+    ${settori(t).map(x => `<div class="moon"><b style="color:${x.s.colore}">${esc(x.s.nome)}</b><div>${esc(x.s.desc)}</div>
+      ${x.voci.map(v => bottoneVoce(t, v)).join(" ")}</div>`).join("")}`);
+}
+function showVoce(t, v) {
+  openTopic(t); select(null); voceSel = v.autore; focusVoce(v.autore);
+  const p = byId(v.autore), s = posDi(t, v), b = ideaIdx[`${v.autore}/${v.idea}`];
+  const ls = t.legami.filter(l => l.da === v.autore || l.a === v.autore);
+  open(`<div class="kind">${esc(t.nome)} · ${PESI[v.peso]}</div>
+    <h2><span class="swatch" style="background:${p.colore}"></span>${esc(p.nome)}</h2>
+    <span class="tag" style="color:${s.colore};margin-top:8px">${esc(s.nome)}</span>
+    <p><i>${esc(v.sintesi)}</i></p><p>${esc(v.testo)}</p>
+    ${ls.length ? `<h3>In dialogo su questo tema</h3>` + ls.map(l => {
+      const o = t.voci.find(q => q.autore === (l.da === v.autore ? l.a : l.da));
+      const dir = l.tipo === "eredita" ? (l.da === v.autore ? "ripreso da" : "riprende") : "con";
+      return `<div class="moon">${tag(l.tipo)}<span class="dim">${dir}</span> <b>${esc(byId(o.autore).nome)}</b>
+        <div>${esc(l.nota)}</div>${bottoneVoce(t, o)}</div>`;
+    }).join("") : ""}
+    ${works(v.opere)}
+    <h3>Nella mappa degli autori</h3>
+    ${b ? `<button class="go" data-idea="${esc(b.key)}">Idea: ${esc(v.idea)} →</button> ` : ""}<button class="go" data-go="${p.id}">Vai a ${esc(p.nome)} →</button>`);
+}
+// nella scheda di un autore: che cosa pensa degli argomenti
+const argomentiDi = p => {
+  const vs = (DATA.argomenti || []).flatMap(t => t.voci.filter(v => v.autore === p.id && v.peso).map(v => ({ t, v })));
+  return vs.length ? `<h3>Sugli argomenti</h3>` + vs.map(({ t, v }) => `<div class="moon"><b>${esc(t.nome)}</b><div>${esc(v.sintesi)}</div>
+    <button class="go" data-voce="${t.id}/${v.autore}">Confronta con gli altri →</button></div>`).join("") : "";
+};
+function goVoce(chiave) {
+  const [ta, au] = chiave.split("/"), t = DATA.argomenti.find(x => x.id === ta);
+  showVoce(t, t.voci.find(v => v.autore === au));
+}
+document.querySelector(".views").addEventListener("click", e => {
+  const b = e.target.closest("[data-view]");
+  if (b) { closePanel(); setView(b.dataset.view); }
+});
+document.getElementById("topic").addEventListener("click", e => {
+  const c = e.target.closest("[data-voce],[data-argomento],[data-pick]");
+  if (!c) return closePanel();
+  if (c.dataset.voce) goVoce(c.dataset.voce);
+  else if (c.dataset.pick) { closePanel(); drawTopic(DATA.argomenti.find(t => t.id === c.dataset.pick)); }
+  else showArgomento(topic);
+});
+
 /* ---------------- ricerca ---------------- */
 const norm = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const TYPE_ORDER = ["Autore", "Idea", "Ponte", "Concetto", "Opera", "Influenza", "Legame"];
-const TYPE_COLOR = { Autore: "#f3c96b", Idea: "#e8e0c8", Ponte: "#f3c96b", Concetto: "#bdb7a7", Opera: "#a8c8e8", Influenza: "#b8c4ff", Legame: "#7fc8ff" };
+const TYPE_ORDER = ["Autore", "Argomento", "Idea", "Posizione", "Ponte", "Concetto", "Opera", "Influenza", "Legame"];
+const TYPE_COLOR = { Autore: "#f3c96b", Argomento: "#7fbfa8", Posizione: "#9fd4c0", Idea: "#e8e0c8", Ponte: "#f3c96b", Concetto: "#bdb7a7", Opera: "#a8c8e8", Influenza: "#b8c4ff", Legame: "#7fc8ff" };
 // apre l'idea e inquadra da vicino il pianeta, con lune ed etichetta
 const goIdea = (b, luna) => {
   showIdea(b.idea, b.p, b.g, b.orbitEl, luna);
@@ -4061,6 +4528,11 @@ infIdx.forEach(({ inf, p, g }) => addItem("Influenza", inf.nome, `su ${p.nome}`,
 });
 rels.forEach(r => addItem("Legame", `${r.A.idea.nome} ${r.c.tipo === "eredita" ? "→" : "↔"} ${r.B.idea.nome}`,
   `${TIPI[r.c.tipo].nome} · ${r.A.p.nome} e ${r.B.p.nome}`, r.c.nota, () => goIdea(r.A)));
+
+(DATA.argomenti || []).forEach(t => {
+  addItem("Argomento", t.nome, t.domanda, t.desc, () => showArgomento(t));
+  t.voci.filter(v => byId(v.autore)).forEach(v => addItem("Posizione", `${t.nome}: ${byId(v.autore).nome}`, v.sintesi, v.testo, () => showVoce(t, v)));
+});
 
 function highlight(label, q) {
   const n = norm(label), i = n.indexOf(q);
@@ -4133,6 +4605,7 @@ function fullFrame() {                         // rettangolo che contiene tutti 
 const maxW = () => Math.max(6000, fullFrame().w * 1.6);
 function resetView() { vb = fullFrame(); applyVB(); }
 function flyTo(cx, cy, R) {
+  setView("autori");                         // si vola sempre nella mappa degli autori
   let to;
   if (isMobile()) {
     // il pannello copre il basso: centra il sole nella parte alta rimasta libera
@@ -4218,7 +4691,10 @@ document.getElementById("pause").onclick = e => {
 document.getElementById("reset").onclick = resetView;
 const legend = document.getElementById("legend");
 legend.onclick = () => legend.classList.toggle("min");
-if (innerWidth < 1000) legend.classList.add("min");
+const legendT = document.getElementById("legend-topic");
+legendT.onclick = () => legendT.classList.toggle("min");
+legendT.querySelector(".ver").textContent = legend.querySelector(".ver").textContent;
+if (innerWidth < 1000) { legend.classList.add("min"); legendT.classList.add("min"); }
 // al ridimensionamento (rotazione, barra del browser, tastiera) si conserva l'inquadratura
 addEventListener("resize", () => {
   const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
